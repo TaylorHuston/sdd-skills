@@ -34,29 +34,32 @@ npm link
 ## CLI Usage
 
 ```bash
-# Install all 9 SDD skills into .agents/skills/ (default)
-sdd init
+# Install all 9 SDD skills into .agents/skills/ (default; optional [dir] defaults to cwd)
+sdd init [dir]
 
 # Install only the 6 delivery skills (skip repo-external discovery skills)
-sdd init --delivery-only
+sdd init [dir] --delivery-only
 
 # Install into a custom skills directory
-sdd init --skills-dir .codex/skills
+sdd init [dir] --skills-dir .codex/skills
 
-# Refresh installed managed SDD skills (refuses to overwrite custom/unmarked copies without --force)
-sdd update
+# Refresh installed managed SDD skills (refuses to overwrite unmarked copies without --force)
+sdd update [dir]
 
-# Overwrite locally modified or unmarked skill copies intentionally
-sdd init --force
-sdd update --force
+# Overwrite unmarked or legacy v1 sdd-* skill copies intentionally
+sdd init [dir] --force
+sdd update [dir] --force
+
+# Machine-readable JSON summary (works with init and update)
+sdd init [dir] --json
 ```
 
 ### Ownership and Safety
 
 - Every packaged skill is marked `metadata.managed-by: sdd` in its `SKILL.md` frontmatter.
 - `sdd init` and `sdd update` only write packaged `sdd-*` directories. They never touch user-owned specs, Changes, ADRs, or skills owned by other packages (such as `sourcespec`).
-- If a destination `sdd-*` skill exists without `managed-by: sdd` (or has local edits), `sdd` refuses to overwrite it unless `--force` is passed.
-- If legacy retired SDD v1 skills (e.g., `sdd-apply`, `sdd-review`, `sdd-epic-update`) or legacy `sspc-*` directories are present in the skills directory, `sdd update` warns you rather than auto-deleting them.
+- If a destination `sdd-*` skill exists without `metadata.managed-by: sdd` (such as a custom local skill or a legacy SDD v1 skill), `sdd` refuses to overwrite it unless `--force` is passed. To opt a customized skill out of future managed updates, remove `managed-by: sdd` from its frontmatter.
+- If retired SDD v1 skills (e.g., `sdd-apply`, `sdd-review`, `sdd-epic-update`) or legacy `sspc-*` directories are present in the skills directory, both `sdd init` and `sdd update` warn you rather than auto-deleting them.
 
 ## Validation
 

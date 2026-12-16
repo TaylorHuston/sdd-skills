@@ -9,6 +9,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Added the standalone, indexer-agnostic V3 BDD-first skill set (9 skills): 6 repository-local delivery skills (`sdd-reconcile`, `sdd-change`, `sdd-implementation`, `sdd-behavior`, `sdd-close`, `sdd-adr`) and 3 optional repo-external discovery skills (`sdd-idea-brief`, `sdd-explore`, `sdd-prd`).
+- Added a minimal zero-config installer CLI (`sdd init [dir] [--delivery-only] [--skills-dir <path>] [--force] [--json]` and `sdd update [dir] [--skills-dir <path>] [--force] [--json]`) with `metadata.managed-by: sdd` ownership protection and non-destructive warnings for retired `sdd-*` and legacy `sspc-*` skill directories.
+- Added executable Cucumber BDD specs (`features/init-and-update.feature`) and automated skill/frontmatter/link validation (`npm run check`).
+
+### Changed
+
+- **Breaking:** Replaced Epic/Story/Requirement ID schemas, workspace topology configuration (`.sdd/config.yaml`, `install-lock.json`), central Change ledgers, and `tasks.md` / `review.md` ceremony with executable Gherkin (`features/*.feature`) as Behavioral Truth, BDD Example Mapping in `sdd-change`, optional risk-led briefs in `sdd-implementation`, situational 3-way brownfield reconciliation in `sdd-reconcile`, and `base..candidate` scenario-diff audits + verification reuse in `sdd-close`.
+- Rewrote `docs/story-driven-development.md`, `README.md`, and `AGENTS.md` for V3.
+
+### Removed
+
+- Removed the 13 retired v1 workflow skills (`sdd-apply`, `sdd-changelog`, `sdd-code-audit`, `sdd-design`, `sdd-epic-update`, `sdd-epic-verify`, `sdd-gather-context`, `sdd-interactive`, `sdd-orphan-audit`, `sdd-pr`, `sdd-release`, `sdd-review`, `sdd-space-status`), v1 JSON schemas, and workspace-topology CLI subcommands (`setup`, `configure`, `doctor`, `context`, `status`, `validate`, `candidate`, `epic`, `change`).
+
 ## [0.13.0] - 2026-08-29
 
 ### Added
