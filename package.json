@@ -1,7 +1,7 @@
 {
   "name": "@taylorhuston/sdd",
-  "version": "0.13.0",
-  "description": "CLI and agent skills for Story-Driven Development.",
+  "version": "0.14.0-v3.0",
+  "description": "Standalone BDD-first Story-Driven Development (SDD V3) agent skills and minimal installer CLI.",
   "type": "module",
   "bin": {
     "sdd": "./bin/sdd.js"
@@ -10,11 +10,7 @@
     "CHANGELOG.md",
     "README.md",
     "bin",
-    "docs",
-    "!docs/audits/**",
-    "!docs/changes/**",
-    "!docs/epics/**",
-    "schemas",
+    "docs/story-driven-development.md",
     "skills",
     "src",
     "!**/__pycache__/**",
@@ -22,13 +18,17 @@
     "!**/*.sync-conflict-*"
   ],
   "scripts": {
-    "check": "npm test && node ./bin/sdd.js --help",
-    "test": "node --test test/*.test.js"
+    "bdd": "cucumber-js features/*.feature --import test/bdd/*.steps.js --format progress",
+    "test": "node --test test/*.test.js && npm run bdd",
+    "check": "npm test && node ./bin/sdd.js --help && node ./bin/sdd.js --version"
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
     "yaml": "^2.9.0"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.6.0"
   }
 }

@@ -1,8 +1,0 @@
-kind: repository
-version: 2
-schema: sdd-repository-v2
-id: sdd-skills
-artifacts:
-  epics: docs/epics
-  adrs: docs/adrs
-  audits: docs/audits
