@@ -1,45 +1,57 @@
 ---
-schema: sdd-change-v2
-status: proposed
-space: <space-id>
-repositories: []
+workflow: sdd-change
+status: draft
 ---
-# Change: CHANGE TITLE
+# Change: <short title>
 
-## Why
+> Draft behavioral proposal. Awaiting human approval.
+> Approval accepts the proposed behavior, not implementation authorization.
 
-Describe the problem, opportunity, or pressure behind this Change.
+## Context & Baseline
+
+- Repository / app: <target repo or app scope>
+- Starting revision: <git branch @ short SHA, recorded for base..candidate closeout audit>
+- Affected `.feature` files: <paths and relevant Rules/Scenarios, or "none — new capability">
+- Reconciliation reference: <path to docs/reports/reconciliations/<capability>.md, or "not needed">
 
 ## Desired Outcome
 
-Describe what should be observably better without prescribing how to build it.
+<Why this change is wanted, who benefits, and what is observably different.>
 
-## Scope
+## Behavioral Delta
 
-### In Scope
+### Add
 
-- TBD.
+- <New user-facing rule or guarantee.>
 
-### Out Of Scope
+### Modify (`old rule → new rule`)
 
-- TBD.
+- <Feature / Rule reference>: **Old:** <current accepted rule> → **New:** <proposed rule>
 
-## Success Signals
+### Remove
 
-- TBD.
+- <Retired behavior and its user-visible consequences.>
 
-## Durable Constraints
+### Preserve
 
-- None identified.
+- <Specific existing invariant that must remain unchanged.>
 
-## Target Repositories
+## Distinguishing Examples
 
-- None selected yet.
+_Include one concrete example wherever two plausible interpretations exist (boundaries, formulas, permissions, state transitions)._
 
-## Epic Impact
+- **<Rule or edge case>:** Given <concrete setup>, when <action>, then <intended outcome> *(not <plausible wrong interpretation>)*.
 
-- None identified yet.
+## Constraints & Non-Goals
 
-## Open Questions
+- Constraints: <observable compatibility, privacy, or data-preservation bounds>
+- Out of scope: <explicit exclusions>
 
-- None identified yet.
+## Open Questions & Assumptions
+
+- Questions for product owner: <unresolved user-visible decisions>
+- Assumptions: <clearly labeled working assumptions>
+
+## Review & Approval
+
+- Status: `draft` (update to `approved` with date/notes only after explicit human agreement)

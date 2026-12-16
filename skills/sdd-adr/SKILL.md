@@ -1,129 +1,42 @@
 ---
 name: sdd-adr
-description: Create, update, or assess Architecture Decision Records for SDD projects. Use when the user invokes /sdd-adr, asks to draft an ADR, asks whether a technical decision needs an ADR, wants to record architecture options and tradeoffs, or when another SDD skill reaches a durable architecture, data, dependency, integration, deployment, security, storage, state-management, or cross-cutting project decision that future work should respect. Keeps ADRs linked to SDD changes, Epics, Stories, implementation evidence, and verification without replacing Epic/Story truth.
+description: Assess, draft, or record a consequential architectural or technical decision and its rationale as a lightweight ADR in docs/adrs/. Preserves human decision authority, privacy, and supersession history.
+metadata:
+  managed-by: sdd
 ---
 
-# SDD ADR
+# Architecture Decision Records (ADRs)
 
-Create or update Architecture Decision Records for durable technical decisions in an SDD project.
+Record why a consequential technical direction was chosen, the real alternatives and trade-offs, and when to reconsider it. ADRs capture durable technical rationale — they are not behavioral specs, task lists, or proof that code implements the decision.
 
-## Authority And Project Profile
+## Resolve scope and destination
 
-Resolve the workspace, Space ID, repository, and stable repository ID with `sdd context <relevant-path> --json`, then read the `workflowPath` returned by `sdd context` completely before interpreting SDD artifact roles or Change status. Use the resolved repository and keep ADRs under its `docs/adrs/`. When Change context matters, run `sdd status <space-id> --json` and select relevant central Change records through that repository's filtered projection and their `change.md` metadata. Project guidance still owns ADR status vocabulary, required links, and write policy. If user setup is missing, direct the user to `sdd setup`; if the repository contract is missing, direct them to `sdd init` there. Use `sdd doctor` for an existing but unhealthy installation.
+Accept a decision question or selected direction, target repository scope, relevant context (such as a Change or Implementation Brief reference), and requested mode: `assess`, `draft`, or `record`.
 
-Use this skill from `/sdd-explore` when a discussion reaches a durable architecture decision. `/sdd-change` must invoke it whenever technical planning reveals two or more meaningfully different viable technical approaches; this skill owns their comparison, recommendation, user decision, and ADR-threshold assessment before returning the result to Change planning. Do not create an ADR during intent capture before technical decisions are understood.
+- Follow the repository's declared ADR location, naming, and status conventions if present; otherwise default to `docs/adrs/YYYY-MM-DD-short-decision-name.md` with statuses `Proposed`, `Accepted`, `Superseded`, and `Rejected`.
+- Create `docs/adrs/` only for an authorized write; never migrate or rename existing ADRs automatically.
+- Discussion and assessment are read-only. Writing or updating an ADR requires an explicit draft/record request and never authorizes implementing the decision or mutating Git history.
 
-ADRs complement SDD artifacts. They do not replace Product Briefs/PRDs, Epics, Stories, Requirements, Scenarios, `Implemented By`, `Verified By`, progressive `change.md`, the behavioral queue in `tasks.md`, review reports, changelogs, or release records.
+## Decide whether an ADR is warranted
 
-## Gather Context
+Write an ADR only when a choice establishes a lasting constraint or trade-off that future maintainers are likely to question or struggle to reconstruct (system boundaries, persistence/schema, security, dependencies/platforms, cross-cutting conventions).
 
-Invoke `/sdd-gather-context` with action `adr`, the focused decision question, known Space/repository IDs, and the invoking exploration or Change path. It owns the shared minimum-read contract. Use its evidence-linked result to compare approaches; deepen only where the decision exposes a remaining gap.
+- Skip ADRs for routine implementation details, easily reversible tactical choices, or decisions already recorded clearly.
+- Do not fabricate fake alternatives to satisfy a template. If an external constraint leaves only one viable option, state the constraint directly.
+- Inspect only the evidence needed to understand the choice; distinguish verified facts from assumptions and undecided questions.
+- Recommend a direction when supported, but **never silently mark a decision `Accepted`** without explicit human agreement.
 
-Do not recommend or record a decision while the result is insufficient for the focused question.
+## Record one decision
 
-## ADR Threshold
+Use [assets/adr-template.md](assets/adr-template.md), trimming unnecessary filler:
 
-Create or update an ADR only when all of these are true:
+- Keep an undecided draft `Proposed`; mark `Accepted` only with explicit human confirmation.
+- Include concise context, decision, real alternatives, consequences, validation intent vs. actual evidence, and concrete revisit triggers (`Reconsider when`).
+- **Privacy boundary:** Repository ADRs may be public. Never copy private planning, personal paths, or internal strategy into a repo ADR; use non-sensitive Change identifiers only when safe.
+- **Supersession:** Preserve the original ADR's rationale. Add a new replacement ADR and update only the approved status and reciprocal `Supersedes` / `Superseded by` links on both files after confirming scope.
 
-- at least two meaningfully different approaches are viable;
-- the decision is consequential enough that future implementation or review must respect it;
-- the selected direction is surprising or difficult to reconstruct without the tradeoff context;
-- the comparison is grounded in current project evidence rather than invented alternatives.
+Read back the saved ADR to verify links, status, and privacy before returning.
 
-When only one approach is viable, state the constraining reason and return `no-op` without creating a ceremonial ADR.
+## Return handoff
 
-Good ADR candidates:
-
-- architecture boundaries or module ownership
-- data model, storage, indexing, persistence, or migration strategy
-- auth, permission, privacy, or security model decisions
-- external service, dependency, framework, or platform adoption
-- API, event, queue, job, deployment, or integration contracts
-- state-management, caching, offline, sync, or concurrency strategy
-- project-wide conventions that affect future changes
-
-Do not create an ADR for:
-
-- ordinary implementation details
-- small reversible UI layout choices
-- one-off tactical choices that do not constrain future work
-- decisions already governed clearly by project-local guidance
-- ideas the user has not decided or asked to preserve
-
-When unsure, return `needs-user` with the threshold uncertainty instead of writing a committed decision. An explicitly requested draft may use status `Proposed`, but it must remain clearly undecided.
-
-## Location
-
-Use the canonical SDD ADR location:
-
-```text
-<project-root>/docs/adrs/yyyy-mm-dd-decision-title.md
-```
-
-Use the local shell date for `yyyy-mm-dd`. Keep the slug short and decision-oriented.
-
-If the project has no `docs/adrs/`, create it only when the user has asked to draft or capture the ADR. Do not create ADR folders just because an idea might eventually need one. A deliberately different ADR root requires modifying this skill and the managed workflow source; an `AGENTS.md` path override alone is not sufficient.
-
-## Workflow
-
-1. Resolve project root and decision context.
-   - Start from the `/sdd-gather-context` result.
-   - If invoked from another skill, preserve the stable Change ID, progressive planning context, focused decision question, relevant constraints, and approaches already discovered.
-2. Establish the real choice.
-   - Confirm that at least two meaningfully different approaches remain viable under current evidence. Do not invent alternatives merely to justify an ADR.
-   - Compare viable options and their tradeoffs, recommend one, and ask the user to settle the choice. A clear selection or acceptance already given by the user in the current discussion counts as confirmation; otherwise do not silently choose.
-   - If context is insufficient, return `blocked`. If the choice or ADR threshold remains unresolved, return `needs-user`. When invoked by `/sdd-change`, the Change remains `proposed` until the choice is settled.
-3. Apply the ADR threshold.
-   - If the decision does not warrant an ADR, return `no-op` with the selected direction, constraining reason or tradeoff summary, and caller follow-up for the technical-planning sections of `change.md` or the exploration record.
-   - If an ADR is warranted but the user requested only a draft, write a clearly undecided candidate with status `Proposed` and return `needs-user`.
-4. Create or update the ADR after confirmation.
-   - Use `assets/adr-template.md`.
-   - Preserve existing ADR status unless the user or project workflow explicitly changes it.
-   - Use status values that match the project when present; otherwise use `Proposed`, `Accepted`, `Superseded`, or `Rejected`.
-5. Link repository-owned truth.
-   - Link related Changes by stable Change ID, and link repository-local Epics, Stories, Requirements, Scenarios, PRs, or implementation evidence when known. Never put a private absolute central Change path in a repository-local ADR.
-   - Return the repository ID, repository-relative ADR path, selected direction, and binding consequences to the caller. The caller owns any corresponding update to `change.md`, an exploration record, or a delivery outcome; do not mutate those artifacts from this skill.
-6. Verify the ADR.
-   - Re-read the ADR.
-   - Confirm it states context, decision, options considered, consequences, validation, and reconsideration signals.
-   - Confirm it does not include secrets, private credentials, raw environment values, speculative roadmap promises, or unrelated private notes.
-7. Stop at the decision boundary.
-   - Do not plan a Change, edit `tasks.md`, update Epic behavior, implement code, review, commit, release, or invoke the next workflow automatically.
-   - Return control to the caller. Any recommended next workflow is a terminal handoff for this invocation.
-
-## Content Rules
-
-- State the decision plainly.
-- Include options considered and why the selected option won.
-- Record tradeoffs honestly; an ADR with no downside is usually weak.
-- Name validation evidence needed to prove the decision works.
-- Include "Reconsider When" so future agents know when the decision may be stale.
-- Keep ADRs concise. Put implementation progress in the central Change's `tasks.md`, not in the ADR.
-- Refer to related Changes by stable Change ID, not by an installation-specific absolute `<workspace>/.sdd/changes/...` path.
-- Keep Epic/Story truth authoritative for behavior. ADRs explain technical decisions and constraints, not user behavior truth.
-
-## Result Contract
-
-Return exactly one status:
-
-- `complete` — the decision was confirmed and the warranted ADR was created or updated;
-- `no-op` — the assessment completed but no ADR mutation was warranted or the existing ADR already expresses the confirmed decision;
-- `needs-user` — the choice, threshold judgment, or requested draft remains undecided;
-- `blocked` — setup or evidence is insufficient to assess the decision safely;
-- `routed` — the discovered issue belongs to another workflow, such as behavioral scope returning to `/sdd-change`.
-
-Summarize:
-
-- result status and why
-- repository ID and ADR path, when one exists
-- ADR status
-- selected or unresolved decision
-- viable options considered and decisive tradeoffs
-- links to related stable Change IDs and repository-local SDD artifacts
-- caller-owned follow-up for `change.md`, an exploration record, Requirement/outcome constraints, Epic truth, or review
-- recommended next workflow, if any
-
-An ADR result is terminal for this invocation. Return the selected direction and reference without implementing it or crossing into the caller's artifact boundary.
-
-## Self Improvement
-After completing this skill ask yourself "what improvements to this skill could be made that would improve our overall SDD workflow?" Report any suggestions to the user.
+Return the outcome (`assessment / no-op`, `draft`, `recorded`, or `needs human decision`), ADR path and status if written, key trade-offs/constraints, and any remaining decision. Stop at the ADR boundary.

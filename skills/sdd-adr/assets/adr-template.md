@@ -1,42 +1,35 @@
-# ADR: DECISION TITLE
+# ADR: <Decision title>
 
 - Status: Proposed
 - Date: YYYY-MM-DD
-- Related Change ID: `yyyy-mm-dd-change-name`
-- Related Epics / Stories: TBD
+- Related Change / specs: <non-sensitive repo-relative reference, if applicable>
+- Supersedes: <repo-relative ADR link, if applicable>
+- Superseded by: <repo-relative ADR link, if applicable>
 
 ## Context
 
-Describe the durable architecture decision being made and why it matters now.
+<The consequential technical question, verified facts, and constraints. Keep private planning out of repository ADRs.>
 
 ## Decision
 
-State the decision plainly.
+<The selected direction (or clearly undecided proposal). Accepted requires explicit human agreement; it does not prove implementation.>
 
 ## Options Considered
 
-### Option 1: OPTION NAME
+<Real alternatives and decisive trade-offs. Omit fabricated options when an external constraint excludes alternatives.>
 
-- Summary:
-- Pros:
-- Cons:
-
-### Option 2: OPTION NAME
-
-- Summary:
-- Pros:
-- Cons:
+- **<Option>:** <benefits, costs, risks, and why selected or excluded>
 
 ## Consequences
 
-- Positive:
-- Negative:
-- Follow-up:
+- **Positive:** <benefits>
+- **Negative:** <costs, limitations, risks>
+- **Constraints for future work:** <durable implications>
 
 ## Validation
 
-Describe how implementation and review will prove this decision works.
+<What demonstrates the decision works; separate proposed checks from actual dated evidence.>
 
 ## Reconsider When
 
-Name the signals that should cause this decision to be revisited.
+- <Concrete condition that justifies revisiting this decision.>
