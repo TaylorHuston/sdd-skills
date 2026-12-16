@@ -1,4 +1,0 @@
-interface:
-  display_name: "SDD Design"
-  short_description: "Converge or revise UI experience direction"
-  default_prompt: "Use $sdd-design to converge this planned UI-bearing Change or revise one exact implementation candidate into an approved experience direction, then return a composable handoff without changing accepted behavior."
