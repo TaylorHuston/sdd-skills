@@ -13,15 +13,16 @@ async function readSite() {
   return { html, script, styles };
 }
 
-test("public guide separates methodology from pure-skills repo and documents all 9 skills", async () => {
+test("public guide leads with a worked change and setup, and documents all 9 skills", async () => {
   const { html } = await readSite();
-  const portableSections = ["problem", "model", "process", "traceability", "example"];
-  const positions = portableSections.map((id) => html.indexOf(`id="${id}"`));
-  const implementationPosition = html.indexOf('id="implementation"');
+  const guideSections = ["example", "implementation", "problem", "model", "process", "traceability", "resources"];
+  const positions = guideSections.map((id) => html.indexOf(`id="${id}"`));
 
   assert.ok(positions.every((position) => position >= 0));
   assert.deepEqual(positions, [...positions].sort((left, right) => left - right));
-  assert.ok(positions.every((position) => position < implementationPosition));
+  assert.match(html, /When I change the title to "Draft 2" and the body to "Snow"/);
+  assert.match(html, /Then the editor shows title "Draft 2" and body "Snow"/);
+  assert.match(html, /git diff &lt;base&gt; --\ngit status --short --untracked-files=all/);
 
   const expectedSkills = [
     "sdd-idea-brief",
@@ -62,7 +63,7 @@ test("public guide has unique fragment targets, valid anchors, and matching site
     [],
   );
 
-  for (const id of ["top", "problem", "model", "process", "traceability", "example", "implementation", "toolchain"]) {
+  for (const id of ["top", "problem", "model", "process", "traceability", "example", "implementation", "toolchain", "resources"]) {
     assert.ok(ids.includes(id), `Expected section id="${id}" in site/index.html`);
     assert.ok(script.includes(`${id}:`), `Expected navigationTarget key "${id}" in site/site.js`);
   }
@@ -71,7 +72,9 @@ test("public guide has unique fragment targets, valid anchors, and matching site
 test("public guide preserves clipboard fallback feedback and reduced-motion accessibility", async () => {
   const { html, script, styles } = await readSite();
 
-  assert.match(html, /<button class="copyButton" id="copy-command"[\s\S]{0,500}data-copy="npx skills add TaylorHuston\/sdd-skills"/);
+  assert.match(html, /id="copy-command"/);
+  assert.match(html, /<pre><code>npx skills add TaylorHuston\/sdd-skills<\/code><\/pre>/);
+  assert.match(script, /writeText\(commandText\.textContent\.trim\(\)\)/);
   assert.match(html, /aria-live="polite"/);
   assert.match(script, /navigator\.clipboard\.writeText/);
   assert.match(script, /label\.textContent = "Selected"/);

@@ -2378,9 +2378,68 @@ h1 {
   }
 }
 
+.guideBody {
+  max-width: var(--reading-width);
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.guideBody > * {
+  margin-block: 0;
+}
+
+.guideBody > * + * {
+  margin-block-start: var(--space-5);
+}
+
+.guideBody h3 {
+  margin-block-start: var(--space-8);
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.guideBody strong {
+  color: var(--text);
+}
+
+.guideBody a {
+  color: var(--action-text);
+}
+
+.guideBody ul {
+  padding-inline-start: var(--space-5);
+}
+
+.guideBody li + li {
+  margin-block-start: var(--space-2);
+}
+
+.guideBody code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  white-space: inherit;
+}
+
+.guideBody pre {
+  padding: var(--space-4);
+  border-radius: var(--radius-panel);
+  background: var(--code-surface);
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.guideBody pre code {
+  font-size: inherit;
+}
+
 @media (max-width: 420px) {
   .introActions {
-    display: grid;
-    gap: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
   }
 }

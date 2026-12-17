@@ -1,82 +1,93 @@
-# SDD Skills
+# Story-Driven Development (SDD) Skills
 
-Lightweight, BDD-first discovery and delivery skills for AI coding agents — packaged as a **pure, stack-agnostic skills repository** with zero CLI, zero runtime dependencies, and zero Node.js requirement for adopters.
+An agent fixes a bug and all the tests pass. Did it fix the behavior, or did it change what the tests expect?
 
-SDD is **standalone and indexer-agnostic**: it requires no Epic/Story ID schemas, no `tasks.md` ceremony, and no external code-graph tool. Executable `.feature` files are Behavioral Truth.
+These nine agent skills help you agree on what should change, write examples your test suite can run, and check what happened to existing promises. Start with three skills for a single change. You can use them in any language, without an SDD CLI or configuration file.
 
-See [docs/story-driven-development.md](docs/story-driven-development.md) or the [one-page guide](https://taylorhuston.me/sdd-skills/) for the complete methodology.
+## Example · Keep a draft after a failed save
 
-## Packaged Skills
+Ask your coding agent to propose a change.
 
-| Layer | Skill | Purpose |
-| --- | --- | --- |
-| Discovery *(optional)* | `sdd-idea-brief` | Living 1–2 minute elevator pitch (`<Idea>/idea-brief.md`) outside code repos |
-| Discovery *(optional)* | `sdd-explore` | Brainstorming (`explorations/`) and bounded Idea research (`research/`) |
-| Discovery *(optional)* | `sdd-prd` | Living product direction (`<Idea>/prd.md`) with planning-only User Stories |
-| Delivery *(situational)* | `sdd-reconcile` | 3-way brownfield audit (code vs. tests vs. PO intent) without canonizing legacy bugs |
-| Delivery | `sdd-change` | BDD Example Mapping (`old rule → new rule` deltas + distinguishing examples) |
-| Delivery *(optional)* | `sdd-implementation` | Risk-led technical brief (`Risk → Failure mode → Check`, trade-off rationale) |
-| Delivery | `sdd-behavior` | Independently runnable executable Gherkin (`features/*.feature`) with required User Story framing + anti-weakening |
-| Delivery | `sdd-close` | `base..candidate` scenario-diff audit, full-suite verification reuse, archive |
-| Delivery | `sdd-adr` | Lightweight lasting Architecture Decision Records (`docs/adrs/`) |
+```text
+/sdd-change Preserve unsaved edits when saving a document fails
+```
 
-## Installation
+The agent records the starting Git revision and drafts `docs/changes/preserve-draft/change.md`. Review the proposal before implementation.
 
-Install directly into any repository or parent workspace using the [Agent Skills CLI](https://skills.sh) (works across Codex, Claude Code, Cursor, Pi, Antigravity, and other `.agents/skills/`-compatible agents):
+| Decision | Expected behavior |
+| --- | --- |
+| Old rule | A failed save reloads the last saved title and body. |
+| New rule | Keep both edits in the editor and offer a retry. |
+| Preserve | A successful save still survives a page reload. |
+
+Once you approve the change, use `/sdd-behavior` to turn the example into a scenario in `features/saved-notes.feature`. Here's the part that distinguishes the new rule from the old one.
+
+```gherkin
+Scenario: A failed save keeps both edits
+  Given my saved note has title "Draft 1" and body "Rain"
+  When I change the title to "Draft 2" and the body to "Snow"
+  And the save fails
+  Then the editor shows title "Draft 2" and body "Snow"
+  And I can retry the save
+```
+
+Connect the steps to the app with your project's Gherkin runner. Run the scenario against the old behavior, implement the fix, then rerun it alongside the existing save-and-reload scenario.
+
+Use `/sdd-close` to compare the scenarios, step definitions and assertions against the approved change. A reviewer should question a deleted reload assertion even if the suite passes. Verify the full suite against the final code and archive the proposal under `docs/changes/archive/preserve-draft/`.
+
+## Get started
+
+Run this in your repository or workspace with the [Agent Skills CLI](https://skills.sh). Choose the skills you want when prompted.
 
 ```bash
-# Install all 9 skills (or select interactively)
 npx skills add TaylorHuston/sdd-skills
+```
 
-# Install only the 6 repository-local delivery skills
+To install just the six delivery skills, use this command instead.
+
+```bash
 npx skills add TaylorHuston/sdd-skills \
   --skill sdd-reconcile sdd-change sdd-implementation sdd-behavior sdd-close sdd-adr
 ```
 
-Or copy/symlink `skills/sdd-*` directly into `.agents/skills/` (no Node.js required):
+For a manual install without Node.js, run these commands from the target repository. The copy can overwrite existing skills, so save any local edits first.
 
 ```bash
-git clone https://github.com/TaylorHuston/sdd-skills.git
-cp -R sdd-skills/skills/sdd-* /path/to/your-repo/.agents/skills/
+checkout="$(mktemp -d)"
+git clone https://github.com/TaylorHuston/sdd-skills.git "$checkout"
+mkdir -p .agents/skills
+cp -R "$checkout"/skills/sdd-* .agents/skills/
+rm -rf "$checkout"
 ```
 
-## Multi-Repo Workspaces & Private Ideas (`.sdd/ideas.yaml`)
+The slash commands above are prompts for a compatible coding agent. The skills provide instructions. Your project supplies the test runner and step definitions. If your project has no runner yet, `sdd-behavior` can help set one up.
 
-For a **single standalone repository**, no configuration file is needed — Changes default to `docs/changes/<slug>/change.md` and archive to `docs/changes/archive/<slug>/`.
+## Workflow and skill matrix
 
-For a **multi-repo workspace** (or when private Ideas live in a separate vault/folder outside public repos), install the skills once at the workspace root (`.agents/skills/`) and add an optional plain YAML map at `<workspace>/.sdd/ideas.yaml`:
+| When you need to… | Use | Result |
+| --- | --- | --- |
+| Propose a behavior change | `sdd-change` | Old and new rules, examples, things to preserve and open questions |
+| Turn approved rules into executable examples | `sdd-behavior` | Independently runnable scenarios in `features/*.feature` |
+| Check the finished change | `sdd-close` | Review of the full diff, verification evidence and archived proposal |
+| Resolve ambiguous existing behavior | `sdd-reconcile` | Differences between code, tests and product intent for a person to resolve |
+| Investigate technical risk | `sdd-implementation` | Optional brief pairing failure modes with checks |
+| Record a lasting technical decision | `sdd-adr` | Decision, alternatives and reasons to revisit it in `docs/adrs/` |
+| Explain a product idea | `sdd-idea-brief` | Short pitch in `idea-brief.md` |
+| Explore a question | `sdd-explore` | Options and research notes |
+| Describe product direction | `sdd-prd` | Living product requirements and planning stories |
 
-```yaml
-ideas_root: my-vault/sdd/ideas
+The last three skills are optional and keep discovery outside the code repository. See [multi-repo workspaces and private ideas](docs/multi-repo.md) for the optional `.sdd/ideas.yaml` map.
 
-ideas:
-  coordinator:
-    status: active
-    changes: idea                # "repo" (<repo>/docs/changes/) or "idea" (<idea>/changes/)
-    repositories:
-      - path: spaces/coordinatr-web
-        role: web-app
-      - path: spaces/coordinator-local
-        role: local-workbench
+## What needs judgment
 
-  anthracitemd:
-    status: active
-    changes: repo                # default when omitted
-    repositories:
-      - path: spaces/anthracitemd-v2
-        role: canonical-app
-      - path: spaces/anthracite-dev
-        role: plugin-suite
-        changes: idea            # optional per-repo override (e.g., for public repos)
-```
+Code and tests can agree on a bug. If nobody knows whether the editor should revert a draft, ask the product owner before treating that behavior as a requirement. At closeout, a diff shows which assertions changed. A person or agent still has to decide whether those changes weaken an existing guarantee.
 
-- **Idea → Repo(s):** Discovery and Change skills read `ideas.<name>.repositories` to locate target repos and roles.
-- **Repo → Idea:** Delivery skills check ancestor `.sdd/ideas.yaml` (or a legacy `.sdd/config.yaml`) for the current repo's path to resolve its owning Idea, `prd.md`, and whether Changes live in `<repo>/docs/changes/` or privately in `<idea>/changes/`.
-- **Standalone Idea Briefs:** If you don't use a workspace map, you can also list mapped repos in the optional `repositories:` frontmatter field of `<idea>/idea-brief.md`.
+## Further reading
 
-## Repository Validation (Contributors)
+- [One-page walkthrough](https://taylorhuston.me/sdd-skills/) and [workflow reference](docs/story-driven-development.md)
+- [Four Concerns](https://github.com/TaylorHuston/four-concerns) explains the separation between current behavior, current implementation, change proposals and change execution. SDD records agreed behavior and proposed changes, then checks them against the code and tests. [SourceSpec](https://github.com/TaylorHuston/sourcespec) can help locate related code independently. Neither project requires the other.
+- [MyLibrary benchmark results and limitations](https://github.com/TaylorHuston/four-concerns/blob/main/benchmarks/mylibrary-spec/SUMMARY.md)
 
-```bash
-npm install
-npm run check
-```
+## Contributor checks
+
+From a checkout of this repository, run `npm install` and `npm run check`.

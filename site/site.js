@@ -1,17 +1,16 @@
 const copyButton = document.querySelector("#copy-command");
 const commandText = document.querySelector(".commandBlock pre");
-const primaryNavigationLinks = [...document.querySelectorAll(".siteNav a[href^='#']")];
-const mobileNavigationLinks = [...document.querySelectorAll(".mobileNav a[href^='#']")];
+const navigationLinks = document.querySelectorAll(".siteNav a[href^='#'], .mobileNav a[href^='#']");
 const trackedSections = [...document.querySelectorAll("main > section[id]")];
 
 copyButton?.addEventListener("click", async () => {
   const label = copyButton.querySelector("span");
-  if (!label) {
+  if (!label || !commandText) {
     return;
   }
 
   try {
-    await navigator.clipboard.writeText(copyButton.dataset.copy);
+    await navigator.clipboard.writeText(commandText.textContent.trim());
     label.textContent = "Copied";
   } catch {
     const selection = window.getSelection?.();
@@ -48,6 +47,7 @@ const navigationTarget = {
   example: "example",
   implementation: "implementation",
   toolchain: "implementation",
+  resources: "resources",
 };
 
 let navigationFrame;
@@ -57,24 +57,15 @@ const updateCurrentNavigation = () => {
   const currentSection = trackedSections.reduce((current, section) => (
     section.offsetTop <= marker ? section : current
   ), null);
-  const target = currentSection ? navigationTarget[currentSection.id] : null;
-  const inImplementation = target === "implementation";
+  // The last section can be too short to reach the marker.
+  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+  const target = atEnd ? "resources" : navigationTarget[currentSection?.id];
 
-  primaryNavigationLinks.forEach((link) => {
-    const isCurrent = link.hash === `#${target}`;
-    link.toggleAttribute("aria-current", isCurrent);
-    if (isCurrent) {
+  navigationLinks.forEach((link) => {
+    if (link.hash === `#${target}`) {
       link.setAttribute("aria-current", "location");
-    }
-  });
-
-  mobileNavigationLinks.forEach((link) => {
-    const isCurrent = target && (
-      link.dataset.navGroup === "implementation" ? inImplementation : !inImplementation
-    );
-    link.toggleAttribute("aria-current", Boolean(isCurrent));
-    if (isCurrent) {
-      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
     }
   });
 };

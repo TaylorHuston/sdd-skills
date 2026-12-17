@@ -86,7 +86,7 @@ test("packaged skills match expected set, frontmatter contract, links, and Sourc
 });
 
 test("core repository docs have valid internal links", () => {
-  for (const relDoc of ["README.md", "AGENTS.md", "docs/story-driven-development.md"]) {
+  for (const relDoc of ["README.md", "AGENTS.md", "docs/story-driven-development.md", "docs/multi-repo.md"]) {
     const absDoc = path.join(REPO_ROOT, relDoc);
     const content = fs.readFileSync(absDoc, "utf8");
     const baseDir = path.dirname(absDoc);

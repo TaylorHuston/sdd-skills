@@ -8,7 +8,7 @@ Story-Driven Development is a lightweight, BDD-first discovery and delivery work
 2. **No duplicate sources of truth.** Planning User Stories live in repo-external PRDs and carry no contract until codified. `change.md` captures deltas (`old rule → new rule`) and distinguishing concrete examples — never pasted copies of full `.feature` files.
 3. **Standalone and indexer-agnostic.** SDD works cleanly in any repository with zero external graph tools required. Agents inspect small repositories directly and may opportunistically use an optional code indexer (such as SourceSpec) when installed and warranted by scale.
 4. **Proportional ceremony.** Discovery skills, brownfield reconciliation, and implementation briefs are **optional or situational** — use them when ambiguity, legacy drift, or technical risk calls for them, and skip them for small, straightforward changes.
-5. **Anti-weakening discipline.** Existing passing scenarios represent accepted promises. Unapproved weakening or deletion of existing scenarios or assertions is caught and blocked during implementation and again at closeout via a full `base..candidate` diff audit.
+5. **Anti-weakening discipline.** Existing passing scenarios represent accepted promises. During implementation and closeout, review the full `base..candidate` diff for removed scenarios, weaker steps and missing assertions. Stop if the approved Change does not explain a loss of coverage. This check requires judgment.
 
 ## Skill Set (9 Skills)
 
@@ -74,23 +74,17 @@ Delivery happens directly inside the target repository:
       YYYY-MM-DD-<decision>.md    # Lasting architectural decisions
 ```
 
-## Multi-Repo Workspaces & Private Ideas (`.sdd/ideas.yaml`)
+## Reviewing the candidate
 
-Single repositories require **no configuration file**. When a workspace keeps private Ideas outside code repositories (or maps one Idea to multiple repos), add a lightweight plain YAML map at `<workspace>/.sdd/ideas.yaml`:
+Compare the starting revision recorded in the Change with the current working tree. Replace `<base>` with the recorded revision.
 
-```yaml
-ideas_root: my-vault/sdd/ideas
-
-ideas:
-  my-product:
-    status: active
-    changes: idea # "repo" (<repo>/docs/changes/) or "idea" (<idea>/changes/)
-    repositories:
-      - path: spaces/my-web-app
-        role: web-app
-      - path: spaces/my-cli
-        role: cli
-        changes: repo # optional per-repo override
+```bash
+git diff <base> --
+git status --short --untracked-files=all
 ```
 
-Skills read `<workspace>/.sdd/ideas.yaml` directly (with no CLI required) to traverse both **Idea → Repo(s)** and **Repo → Idea**, and to keep private Changes out of public repositories via `changes: idea` (archiving to `<idea>/changes/archive/<slug>/`). Standalone Ideas without a workspace map can list repositories directly in `<idea>/idea-brief.md` frontmatter.
+The diff includes committed, staged and unstaged changes to tracked files. Open new untracked files separately. Read changed step definitions and assertions alongside their scenarios, even when the scenario text stayed the same.
+
+## Multi-repo workspaces and private ideas
+
+A standalone repository needs no configuration. See the [optional workspace map](multi-repo.md) for routing Changes across repositories or storing them privately.

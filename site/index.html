@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description"
-    content="Story-Driven Development (SDD) is a lightweight, BDD-first discovery and delivery workflow where executable .feature specs serve as Behavioral Truth.">
+    content="Review what a coding agent changed, from the proposed behavior to the assertions that protect it.">
   <meta name="theme-color" content="#09090b">
   <title>Story-Driven Development</title>
   <link rel="stylesheet" href="./styles.css">
@@ -22,8 +22,8 @@
     </a>
     <span class="headerContext">Documentation</span>
     <nav class="mobileNav" aria-label="Page sections">
-      <a href="#problem" data-nav-group="method">Method</a>
-      <a href="#implementation" data-nav-group="implementation">Implementation</a>
+      <a href="#example">Example</a>
+      <a href="#implementation">Get started</a>
     </nav>
     <div class="headerActions">
       <a class="githubLink" href="https://github.com/TaylorHuston/sdd-skills" aria-label="SDD Skills on GitHub">
@@ -43,707 +43,197 @@
         <p>Story-Driven Development</p>
         <nav class="siteNav" aria-label="On this page">
           <a href="#top"><span>00</span>Overview</a>
-          <a href="#problem"><span>01</span>Problem</a>
-          <a href="#model"><span>02</span>Model</a>
-          <a href="#process"><span>03</span>Workflow</a>
-          <a href="#traceability"><span>04</span>Safeguards</a>
-          <a href="#example"><span>05</span>Example</a>
-          <a href="#implementation"><span>06</span>Reference package</a>
+          <a href="#example"><span>01</span>Example</a>
+          <a href="#implementation"><span>02</span>Get started</a>
+          <a href="#problem"><span>03</span>Existing behavior</a>
+          <a href="#model"><span>04</span>How it works</a>
+          <a href="#process"><span>05</span>Other skills</a>
+          <a href="#traceability"><span>06</span>Verification</a>
+          <a href="#resources"><span>07</span>Further reading</a>
         </nav>
       </div>
       <div class="sidebarReference">
         <p>References</p>
-        <a href="https://taylorhuston.me/2026/07/01/Story-Driven-Development.html">Original essay</a>
-        <a href="https://github.com/TaylorHuston/sdd-skills/blob/main/docs/story-driven-development.md">Workflow doctrine</a>
-        <a href="https://github.com/TaylorHuston/sdd-skills/blob/main/CHANGELOG.md">Changelog</a>
-        <a href="https://github.com/TaylorHuston/sdd-skills">Source repository</a>
+        <a href="https://github.com/TaylorHuston/sdd-skills/blob/main/docs/story-driven-development.md">Workflow guide</a>
+        <a href="https://github.com/TaylorHuston/sdd-skills/blob/main/docs/multi-repo.md">Workspace setup</a>
+        <a href="https://github.com/TaylorHuston/sdd-skills">GitHub repository</a>
       </div>
     </aside>
 
     <main id="main-content" tabindex="-1">
       <section class="intro" id="top" aria-labelledby="page-title">
         <div class="introCopy">
-          <p class="eyebrow">Guide / Methodology</p>
+          <p class="eyebrow">Nine skills for coding agents</p>
           <h1 id="page-title">Story-Driven Development</h1>
-          <p class="lede">A lightweight, BDD-first workflow that gives the next developer or coding agent honest answers
-            to three questions without maintaining a second copy of truth:</p>
-          <ol>
-            <li>What behavior exists right now</li>
-            <li>What is changing — and what must stay true</li>
-            <li>What executable proof backs it</li>
-          </ol>
+          <p class="lede">An agent fixes a bug and the tests pass. Did it fix the bug or change what the tests expect? SDD helps you agree on what should change and spot tests that quietly stopped checking the old behavior.</p>
           <div class="introActions">
-            <a href="https://taylorhuston.me/2026/07/01/Story-Driven-Development.html">Read the original essay <span
-                aria-hidden="true">↗</span></a>
-            <a href="https://github.com/TaylorHuston/sdd-skills">View the source <span aria-hidden="true">↗</span></a>
+            <a href="#implementation">Get started <span aria-hidden="true">↓</span></a>
+            <a href="#example">See an example <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-
-        <figure class="behaviorMap" aria-labelledby="map-caption">
-          <figcaption id="map-caption">From intent to executable proof</figcaption>
-          <div class="mapFlow" role="group" aria-label="Idea to verified evidence">
-            <div class="mapNode mapNodePrimary">
-              <span>01</span>
-              <strong>Discovery</strong>
-              <small>Optional Idea &amp; PRD</small>
-            </div>
-            <div class="mapConnector" aria-hidden="true"></div>
-            <div class="mapNode">
-              <span>02</span>
-              <strong>Change</strong>
-              <small>Example Mapping</small>
-            </div>
-            <div class="mapConnector" aria-hidden="true"></div>
-            <div class="mapNode">
-              <span>03</span>
-              <strong>Behavior</strong>
-              <small>Executable .feature</small>
-            </div>
-            <div class="mapConnector" aria-hidden="true"></div>
-            <div class="mapNode mapNodeEvidence">
-              <span>04</span>
-              <strong>Closeout</strong>
-              <small>Diff audit &amp; archive</small>
-            </div>
-          </div>
-          <div class="truthBar">
-            <span class="statusIndicator" aria-hidden="true"></span>
-            <span>Executable .feature files are Behavioral Truth. No duplicate ledgers.</span>
-          </div>
-        </figure>
       </section>
 
-      <section class="principleBand" aria-label="Core principle">
-        <p>A developer should not have to reverse-engineer the app — or trust a stale Markdown ledger — to know what
-          already works.</p>
-        <span>Executable Gherkin specs describe current accepted behavior and run against the real application boundary.
-          When code and specs disagree, the suite fails loudly.</span>
-      </section>
-
-      <section class="section problemSection" id="problem" aria-labelledby="problem-title">
+      <section class="section" id="example" aria-labelledby="example-title">
         <header class="sectionHeader">
-          <p class="sectionNumber">01 / Problem</p>
-          <div>
-            <h2 id="problem-title">Software changes faster than its explanation.</h2>
-            <p>AI coding agents can ship features in minutes. Coming back a week later — or asking an agent to change
-              existing behavior without quietly breaking yesterday's guarantees — is still harder than it should be.</p>
-          </div>
+          <p class="sectionNumber">01 / Example</p>
+          <h2 id="example-title">A failed save wipes out a draft</h2>
         </header>
+        <div class="guideBody">
+          <p>You change a note’s title and body. Saving fails, and the editor reloads the old version. Start by asking your coding agent for a proposal.</p>
+          <pre><code>/sdd-change Preserve unsaved edits when saving a document fails</code></pre>
+          <h3 id="example-change">Review the proposal</h3>
+          <p>The agent records the starting Git revision in <code>docs/changes/preserve-draft/change.md</code>. Review three decisions before it edits the app.</p>
+          <ul id="example-delta">
+            <li><strong>Old rule.</strong> A failed save restores the last saved title and body.</li>
+            <li><strong>New rule.</strong> Keep both edits visible and offer a retry.</li>
+            <li><strong>Preserve.</strong> A successful save still survives a reload.</li>
+          </ul>
+          <h3 id="example-feature">Turn the rule into a test</h3>
+          <p>After approval, use <code>/sdd-behavior</code> to add this rule to <code>features/saved-notes.feature</code>. Change both values so the test catches a fix that keeps only the title.</p>
+          <pre><code>Feature: Saved notes
+  As a writer
+  I want to keep my draft when a save fails
+  So that I can retry without retyping my work
 
-        <div class="problemLayout">
-          <article class="problemThesis">
-            <p class="columnLabel">Two ways specs fail</p>
-            <h3>Tickets go stale, and heavyweight spec ledgers collapse under their own ceremony.</h3>
-            <p>A ticket captures an early plan. A pull request captures one historical diff. Neither tells you what the
-              application promises today once edge cases, schema shifts, and follow-up fixes accumulate.</p>
-            <p>Heavyweight spec systems fail in the opposite direction: maintaining custom Epic IDs, parallel
-              requirement tables, and mandatory task checklists creates a second copy of truth that drifts from the code
-              and burns tokens on bookkeeping instead of catching real behavioral bugs.</p>
-          </article>
-
-          <aside class="problemQuestions" aria-labelledby="questions-title">
-            <p class="columnLabel">What a cold start needs</p>
-            <h3 id="questions-title">Five questions you should not have to guess</h3>
-            <ol>
-              <li><span aria-hidden="true">01</span>
-                <p>What user-facing rules hold right now?</p>
-              </li>
-              <li><span aria-hidden="true">02</span>
-                <p>Which concrete edge cases distinguish right from wrong?</p>
-              </li>
-              <li><span aria-hidden="true">03</span>
-                <p>Which existing guarantees must survive this change?</p>
-              </li>
-              <li><span aria-hidden="true">04</span>
-                <p>What technical risks could silently break data or boundaries?</p>
-              </li>
-              <li><span aria-hidden="true">05</span>
-                <p>Did this change weaken or delete any prior test or promise?</p>
-              </li>
-            </ol>
-          </aside>
-        </div>
-
-        <div class="rediscoveryBand" role="group" aria-label="Cost of missing context">
-          <div>
-            <span>Without executable specs</span>
-            <p>Ambiguous boundary rules turn into silent regressions, or agents edit existing tests to make a broken
-              change look green.</p>
-          </div>
-          <div>
-            <span>With bloated ceremony</span>
-            <p>Agents spend turns syncing duplicate YAML catalogs, custom IDs, and step-by-step checklists that add cost
-              without improving correctness.</p>
-          </div>
+  Rule: Failed saves preserve the draft
+    Scenario: A failed save keeps both edits
+      Given my saved note has title "Draft 1" and body "Rain"
+      When I change the title to "Draft 2" and the body to "Snow"
+      And the save fails
+      Then the editor shows title "Draft 2" and body "Snow"
+      And I can retry the save</code></pre>
+          <p>Connect the steps to the editor through your project’s test runner. Reproduce the failure, implement the fix, then rerun this scenario and the existing save-and-reload scenario.</p>
+          <h3 id="example-closeout">Check what changed</h3>
+          <p>Use <code>/sdd-close</code> to compare the final diff with the approved proposal. If a step stopped checking the saved body after reload, the suite could pass while a writer still loses work. Restore that check before closing the change.</p>
         </div>
       </section>
 
-      <section class="section modelSection" id="model" aria-labelledby="model-title">
+      <section class="section" id="implementation" aria-labelledby="implementation-title">
         <header class="sectionHeader">
-          <p class="sectionNumber">02 / Model</p>
-          <div>
-            <h2 id="model-title">One source of Behavioral Truth, proportional ceremony everywhere else.</h2>
-            <p>SDD keeps four things cleanly separated — product direction, behavioral deltas, executable specs, and
-              durable technical rationale — and makes every non-essential step optional or situational.</p>
-          </div>
+          <p class="sectionNumber">02 / Get started</p>
+          <h2 id="implementation-title">Install the skills</h2>
         </header>
-
-        <ol class="modelLayers" aria-label="How SDD preserves honest behavioral truth">
-          <li>
-            <span class="modelIndex" aria-hidden="true">01</span>
-            <div>
-              <p class="columnLabel">Behavioral Truth</p>
-              <h3>Executable <code>.feature</code> specs</h3>
-              <p>Current accepted behavior lives in domain-language Gherkin (<code>features/*.feature</code>) run
-                against real application boundaries. Scenarios are independently runnable and order-independent.</p>
+        <div class="guideBody">
+          <p>Run this in the repository or workspace where you use your coding agent. Select <code>sdd-change</code>, <code>sdd-behavior</code> and <code>sdd-close</code> to try the example.</p>
+          <div class="commandBlock" id="toolchain">
+            <div class="commandHeader">
+              <span>Agent Skills CLI</span>
+              <button class="copyButton" id="copy-command" type="button"
+                aria-label="Copy skill installation command">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+                <span aria-live="polite">Copy</span>
+              </button>
             </div>
-          </li>
-          <li>
-            <span class="modelIndex" aria-hidden="true">02</span>
-            <div>
-              <p class="columnLabel">Behavioral Delta</p>
-              <h3>BDD Example Mapping</h3>
-              <p>Before coding, <code>change.md</code> expresses explicit <code>old rule → new rule</code> deltas, names
-                specific preserved invariants, and adds one concrete example wherever two interpretations could diverge.
-              </p>
-            </div>
-          </li>
-          <li>
-            <span class="modelIndex" aria-hidden="true">03</span>
-            <div>
-              <p class="columnLabel">Technical Risk (Optional)</p>
-              <h3>Risk-led Briefs &amp; ADRs</h3>
-              <p>Skip briefs for small, clear changes. When real data, auth, or concurrency hazards exist, pair each
-                risk with the failure mode and check that exposes it — and record lasting trade-offs in ADRs.</p>
-            </div>
-          </li>
-          <li>
-            <span class="modelIndex" aria-hidden="true">04</span>
-            <div>
-              <p class="columnLabel">Closeout Guardrail</p>
-              <h3><code>base..candidate</code> Diff Audit</h3>
-              <p>Before closing a Change, inspect every edit to pre-existing scenarios and assertions from the starting
-                revision through the final working tree so no prior guarantee was quietly weakened or dropped.</p>
-            </div>
-          </li>
-        </ol>
-
-        <aside class="storyConvention" aria-labelledby="story-convention-title">
-          <p class="columnLabel" id="story-convention-title">Why the canonical User Story?</p>
-          <p>Every executable <code>Feature:</code> in <code>features/*.feature</code> opens with the canonical
-            <code>As a &lt;actor&gt; / I want &lt;capability&gt; / So that &lt;outcome&gt;</code> narrative so each
-            spec stays anchored to who it serves and why it exists. User Stories in repo-external PRDs remain explicitly
-            <strong>planning-only</strong> — they carry no contract until codified as executable <code>Feature:</code>,
-            <code>Rule:</code>, and <code>Scenario:</code> blocks.
-          </p>
-        </aside>
-
-        <div class="changeRecord">
-          <div>
-            <p class="columnLabel">No duplicate sources of truth</p>
-            <h3>A Change describes the delta. It never pastes a copy of <code>.feature</code> files.</h3>
+            <pre><code>npx skills add TaylorHuston/sdd-skills</code></pre>
           </div>
-          <p><code>change.md</code> records what is added, modified (<code>old rule → new rule</code>), removed, and
-            preserved, plus distinguishing concrete examples and unresolved product decisions. Once implemented and
-            audited, <code>features/*.feature</code> reflects the new accepted state and the Change moves into
-            <code>docs/changes/archive/</code> as history.
-          </p>
+          <p>The slash commands in the example are prompts for your agent. There’s no SDD command-line tool to run. For installation without Node.js, follow the <a href="https://github.com/TaylorHuston/sdd-skills#get-started">manual copy instructions</a>.</p>
+          <p>One repository needs no configuration. If planning lives elsewhere or one idea spans several repositories, the optional <a href="https://github.com/TaylorHuston/sdd-skills/blob/main/docs/multi-repo.md"><code>.sdd/ideas.yaml</code> map</a> tells the agent where to put proposals.</p>
         </div>
-
-        <div class="modelEquation" role="group"
-          aria-label="Executable .feature specs plus example-mapped deltas plus anti-weakening audit produces honest behavioral truth">
-          <span>Executable .feature specs</span>
-          <b aria-hidden="true">+</b>
-          <span>Example-mapped deltas</span>
-          <b aria-hidden="true">+</b>
-          <span>Anti-weakening audit</span>
-          <b aria-hidden="true">=</b>
-          <strong>Honest Behavioral Truth</strong>
-        </div>
-
-        <section class="recordsGuide" aria-labelledby="records-title">
-          <header class="recordsHeader">
-            <p class="columnLabel">Three records, three jobs</p>
-            <div>
-              <h3 id="records-title">Documents age differently, so keep their authority separate.</h3>
-              <p>A PRD evolves when product strategy changes. A Change becomes archive history the moment a feature
-                ships. Executable <code>.feature</code> specs must always match the running app.</p>
-            </div>
-          </header>
-
-          <div class="recordTypes">
-            <article class="recordType recordPlanning">
-              <p class="recordIndex">01 / Discovery (Optional)</p>
-              <h4>What are we exploring?</h4>
-              <p>Lives outside any single code repository so one Idea can span zero, one, or multiple apps: a short
-                <code>idea-brief.md</code>, bounded <code>explorations/</code> and <code>research/</code> notes, and a
-                living <code>prd.md</code> with planning-only User Stories.
-              </p>
-              <p class="recordNote">Revisit deliberately when product understanding shifts. Ordinary PRD staleness
-                never blocks delivery.</p>
-            </article>
-
-            <article class="recordType recordProject">
-              <p class="recordIndex">02 / Behavioral Truth &amp; ADRs</p>
-              <h4>What is true in the app now?</h4>
-              <p>Repository-owned <code>features/*.feature</code> files define and test current accepted behavior using
-                your stack's real BDD runner. Lightweight ADRs in <code>docs/adrs/</code> preserve lasting architectural
-                rationale and revisit triggers.</p>
-              <p class="recordNote">Zero custom ID schemas, zero committed YAML catalogs, and zero mandatory external
-                code indexers.</p>
-            </article>
-
-            <article class="recordType recordChange">
-              <p class="recordIndex">03 / Changes &amp; Reconciliations</p>
-              <h4>How are we changing behavior safely?</h4>
-              <p>Active deltas live in <code>docs/changes/&lt;slug&gt;/change.md</code> alongside an optional risk-led
-                <code>implementation-brief.md</code>. On brownfield areas lacking specs, a situational reconciliation
-                report separates legacy bugs from intended baseline behavior.
-              </p>
-              <p class="recordNote">On completion, the Change records what was actually chosen and moves to
-                <code>docs/changes/archive/</code>.
-              </p>
-            </article>
-          </div>
-
-          <p class="recordsSummary">Discovery frames direction. Example Mapping settles behavioral deltas before coding.
-            Executable <code>.feature</code> specs keep current truth honest long after the Change is archived.</p>
-        </section>
       </section>
 
-      <section class="section processSection" id="process" aria-labelledby="process-title">
+      <section class="section" id="problem" aria-labelledby="problem-title">
         <header class="sectionHeader">
-          <p class="sectionNumber">03 / Workflow</p>
-          <div>
-            <h2 id="process-title">A proportional, standalone delivery loop</h2>
-            <p>SDD works in any repository with any stack or agent harness. Optional and situational stages earn
-              their keep only when ambiguity, legacy drift, or technical risk warrants them.</p>
-          </div>
+          <p class="sectionNumber">03 / Existing behavior</p>
+          <h2 id="problem-title">What if nobody knows the old rule?</h2>
         </header>
-
-        <ol class="workflow">
-          <li>
-            <span class="stepIndex">01</span>
-            <div class="stepBody">
-              <h3>Explore &amp; frame <em>(optional)</em></h3>
-              <p>Capture a 1–2 minute Idea Brief, bounded exploration/research notes, or a living PRD with planning-only
-                User Stories outside code repositories. Keep facts, hypotheses, and approved decisions distinct.</p>
-            </div>
-          </li>
-          <li>
-            <span class="stepIndex">02</span>
-            <div class="stepBody">
-              <h3>Reconcile brownfield behavior <em>(situational)</em></h3>
-              <p>Only when modifying existing behavior that lacks <code>.feature</code> coverage: audit observed code,
-                existing tests, and product owner intent into three buckets — <strong>Implementation &amp; Tests
-                  Agree</strong> (still awaiting PO confirmation), <strong>Implicit / Untested</strong>, and
-                <strong>Suspicious / Contradictory</strong> (blocked from canonization) — so legacy bugs are never
-                codified as truth.
-              </p>
-            </div>
-          </li>
-          <li>
-            <span class="stepIndex">03</span>
-            <div class="stepBody">
-              <h3>Propose the delta via BDD Example Mapping</h3>
-              <p>Read existing <code>.feature</code> files and draft <code>change.md</code> with explicit
-                <code>old rule → new rule</code> deltas, preserved invariants, one distinguishing concrete example
-                wherever interpretations could diverge, and all unresolved user-visible questions. Pause for human
-                approval.
-              </p>
-            </div>
-          </li>
-          <li>
-            <span class="stepIndex">04</span>
-            <div class="stepBody">
-              <h3>Assess technical risk <em>(optional)</em></h3>
-              <p>Skip for small, straightforward changes. When migrations, auth, concurrency, or cross-feature
-                invariants are at stake, write a lean brief pairing each risk with its failure mode and exposing check
-                (<code>Risk → Failure mode → Check</code>) plus trade-off rationale (<code>Prefer X over Y because Z;
-                  revisit if W</code>).</p>
-            </div>
-          </li>
-          <li>
-            <span class="stepIndex">05</span>
-            <div class="stepBody">
-              <h3>Implement &amp; verify executable behaviors</h3>
-              <p>Build the change and update <code>features/*.feature</code> with domain-language prose, explicit
-                <code>Rule:</code> bounds, and independently runnable scenarios. Use fast targeted <code>.feature</code>
-                runs while iterating. If an unaffected scenario fails, stop and surface the conflict — never weaken it.
-              </p>
-            </div>
-          </li>
-          <li>
-            <span class="stepIndex">06</span>
-            <div class="stepBody">
-              <h3>Audit, close, and record lasting decisions</h3>
-              <p>Audit the full <code>base..candidate</code> diff across pre-existing scenarios and assertions, confirm
-                a full-suite pass covering the exact final candidate (reusing a valid local or CI pass when zero
-                relevant files changed), archive the Change, and write an ADR only when a choice has lasting
-                cross-change impact.</p>
-            </div>
-          </li>
-        </ol>
+        <div class="guideBody">
+          <p>Suppose both the editor and its tests discard a draft after a failed save. That tells you what happens today. It leaves a product question open. Did anyone intend for a failed save to erase work?</p>
+          <p>Use <code>/sdd-reconcile</code> when existing behavior is unclear. Compare the implementation with the assertions, ask the product owner about contradictions, and capture the agreed baseline in runnable examples. Skip this step when the rule is already clear.</p>
+        </div>
       </section>
 
-      <section class="section traceSection" id="traceability" aria-labelledby="trace-title">
+      <section class="section" id="model" aria-labelledby="model-title">
         <header class="sectionHeader">
-          <p class="sectionNumber">04 / Safeguards</p>
-          <div>
-            <h2 id="trace-title">Truth enforced by the test runner and the Git diff</h2>
-            <p>Instead of hand-maintained traceability matrices, SDD relies on native executable Gherkin and
-              deterministic Git diff audits — staying 100% standalone and indexer-agnostic.</p>
-          </div>
+          <p class="sectionNumber">04 / How it works</p>
+          <h2 id="model-title">Keep the rule after the proposal is gone</h2>
         </header>
-
-        <div class="traceLayout">
-          <div class="traceStack" role="group" aria-label="Traceability hierarchy">
-            <div class="traceRow">
-              <span class="traceType">Feature</span>
-              <strong>What user capability exists?</strong>
-              <code>features/saved-notes.feature</code>
-            </div>
-            <div class="traceRow">
-              <span class="traceType">Rule</span>
-              <strong>What normative invariant holds?</strong>
-              <code>Rule: Failed saves keep drafts</code>
-            </div>
-            <div class="traceRow">
-              <span class="traceType">Scenario</span>
-              <strong>What executable example proves it?</strong>
-              <code>Scenario: Storage rejects save</code>
-            </div>
-            <div class="traceRow">
-              <span class="traceType">Audit</span>
-              <strong>Was any prior promise weakened?</strong>
-              <code>git diff &lt;base&gt;..HEAD</code>
-            </div>
-          </div>
-
-          <aside class="evidencePanel" aria-labelledby="evidence-title">
-            <div class="panelHeading">
-              <div>
-                <p>Standalone by design</p>
-                <h3 id="evidence-title">Zero indexer coupling</h3>
+        <div class="guideBody">
+          <figure class="behaviorMap" aria-labelledby="map-caption">
+            <figcaption id="map-caption">From idea to closeout</figcaption>
+            <div class="mapFlow" role="group" aria-label="Idea to verified evidence">
+              <div class="mapNode mapNodePrimary">
+                <span>01</span>
+                <strong>Discovery</strong>
+                <small>Optional product notes</small>
               </div>
-              <span class="verifiedState">Independent</span>
+              <div class="mapConnector" aria-hidden="true"></div>
+              <div class="mapNode">
+                <span>02</span>
+                <strong>Change</strong>
+                <small>Proposed rules</small>
+              </div>
+              <div class="mapConnector" aria-hidden="true"></div>
+              <div class="mapNode">
+                <span>03</span>
+                <strong>Behavior</strong>
+                <small>Runnable scenarios</small>
+              </div>
+              <div class="mapConnector" aria-hidden="true"></div>
+              <div class="mapNode mapNodeEvidence">
+                <span>04</span>
+                <strong>Closeout</strong>
+                <small>Diff audit &amp; archive</small>
+              </div>
             </div>
-            <dl>
-              <div>
-                <dt>BDD runner</dt>
-                <dd><code>@cucumber/cucumber</code>, <code>behave</code>, <code>godog</code></dd>
-              </div>
-              <div>
-                <dt>Small repos</dt>
-                <dd>Direct file &amp; test inspection (no extra CLI)</dd>
-              </div>
-              <div>
-                <dt>Large repos</dt>
-                <dd>Optional standalone indexer (e.g., SourceSpec)</dd>
-              </div>
-            </dl>
-            <p class="panelNote">SDD owns behavioral alignment and anti-weakening discipline. Optional code-graph
-              indexers remain separate packages you add only when scale warrants them.</p>
-          </aside>
+          </figure>
+          <p>The proposal records what you want to change and why. The scenarios in <code>features/*.feature</code> describe the behavior you expect the application to maintain. Step definitions connect that language to the running software.</p>
+          <p>Once the change is verified, archive the proposal. The next developer can read the current scenarios without replaying every decision that led to them.</p>
         </div>
       </section>
 
-      <section class="section exampleSection" id="example" aria-labelledby="example-title">
+      <section class="section" id="process" aria-labelledby="process-title">
         <header class="sectionHeader">
-          <p class="sectionNumber">05 / Example</p>
-          <div>
-            <h2 id="example-title">A small Change and executable Feature say everything that matters.</h2>
-            <p>This fictional note-saving capability shows how Example Mapping in <code>change.md</code> flows directly
-              into executable Behavioral Truth in <code>features/*.feature</code> without duplicating the spec.</p>
-          </div>
+          <p class="sectionNumber">05 / Other skills</p>
+          <h2 id="process-title">Use the other skills when a question comes up</h2>
         </header>
-
-        <div class="documentFrame">
-          <div class="documentPath">
-            <code>docs/changes/02-preserve-draft-on-save-error/change.md → features/saved-notes.feature</code>
-            <span>Illustrative pair</span>
-          </div>
-
-          <nav class="epicOutline" aria-label="Example Change and Feature sections">
-            <span>In this example</span>
-            <a href="#example-change">Change baseline</a>
-            <a href="#example-delta">Old → New delta</a>
-            <a href="#example-feature">Executable .feature</a>
-            <a href="#example-closeout">Closeout audit</a>
-          </nav>
-
-          <article class="epicDocument markdownBody" aria-labelledby="example-epic-title">
-            <h3 class="markdownTitle" id="example-epic-title">Change: Preserve unsaved drafts when persistence fails
-            </h3>
-
-            <h4 class="markdownSection" id="example-change">Context &amp; Baseline</h4>
-            <ul>
-              <li>Starting revision: <code>main @ 7c4a91e</code> (used for <code>base..candidate</code> closeout audit)
-              </li>
-              <li>Affected spec: <code>features/saved-notes.feature</code></li>
-              <li>Reconciliation: not needed (existing save behavior is already covered by <code>.feature</code> specs)
-              </li>
-            </ul>
-
-            <h4 class="markdownSection" id="example-delta">Behavioral Delta &amp; Distinguishing Example</h4>
-            <ul>
-              <li><strong>Modify:</strong> <em>Old:</em> A storage error shows a generic failure banner and reloads the
-                last saved note. → <em>New:</em> A storage error keeps the unsaved title and body in the editor and
-                exposes a retryable error message.</li>
-              <li><strong>Preserve:</strong> Valid saves still persist immediately for the signed-in writer and survive
-                page reloads.</li>
-              <li><strong>Distinguishing example:</strong> Given a saved note titled <code>Draft 1</code>, when the
-                writer edits the title to <code>Draft 2</code> and storage rejects the save, then the editor still shows
-                <code>Draft 2</code> with a retryable error <em>(not reverted to <code>Draft 1</code>)</em>.
-              </li>
-            </ul>
-
-            <h4 class="markdownSection" id="example-feature">Resulting Behavioral Truth
-              (<code>features/saved-notes.feature</code>)</h4>
-            <pre role="region" tabindex="0" aria-label="Illustrative Gherkin feature file"><code>Feature: Saved notes
-  As a signed-in writer
-  I want my note edits to survive refreshes and save failures
-  So that I never lose work in progress.
-
-  Rule: Valid notes persist for their owner across reloads
-    Titles must be non-blank; notes remain private to the signed-in writer.
-
-    Scenario: Save a note and reload
-      Given I am signed in as a writer
-      When I save a note titled "Field Notes" with body "Rain at dusk"
-      Then I see the saved confirmation
-      And reloading the page shows "Field Notes" and "Rain at dusk"
-
-  Rule: Failed saves preserve the unsaved draft for retry
-    A persistence rejection must never overwrite or clear in-editor edits.
-
-    Scenario: Storage rejects an update without discarding the draft
-      Given I have a saved note titled "Draft 1" with body "Original"
-      And storage is temporarily unavailable
-      When I edit the title to "Draft 2" and attempt to save
-      Then I see a retryable save error
-      And the editor still contains "Draft 2"</code></pre>
-
-            <h4 class="markdownSection" id="example-closeout">Closeout Audit (<code>sdd-close</code>)</h4>
-            <ul>
-              <li><strong>Diff audit (<code>7c4a91e..HEAD</code>):</strong> Existing reload scenario untouched; new
-                failure-recovery scenario added as authorized. Zero weakened assertions.</li>
-              <li><strong>Verification:</strong> Full BDD suite + unit tests + build passed on the final candidate
-                (reused without redundant re-run).</li>
-              <li><strong>Archive:</strong> Marked <code>status: completed</code> and moved to
-                <code>docs/changes/archive/02-preserve-draft-on-save-error/</code>.
-              </li>
-            </ul>
-          </article>
-        </div>
-
-        <p class="exampleNote">Real apps grow to dozens of scenarios across multiple <code>.feature</code> files. The
-          discipline stays identical: settle edge cases upfront with concrete examples, run real boundary specs, and
-          never let a later change quietly weaken an earlier promise.</p>
-      </section>
-
-      <section class="implementationBreak" id="implementation" aria-labelledby="implementation-title">
-        <p class="sectionNumber">Part 02 / Reference package</p>
-        <div>
-          <h2 id="implementation-title">How the SDD skills repository works</h2>
-          <p>Everything above this line is the methodology. What follows is the standalone reference package: 9 portable
-            agent skills with zero CLI, zero runtime dependencies, and an optional plain-YAML workspace map
-            (<code>.sdd/ideas.yaml</code>) when one Idea spans multiple repositories.</p>
+        <div class="guideBody">
+          <ul>
+            <li>What problem are we solving? <code>sdd-idea-brief</code> captures a short pitch.</li>
+            <li>Which options should we investigate? <code>sdd-explore</code> collects research and open questions.</li>
+            <li>Where is the product going? <code>sdd-prd</code> records direction and planning stories outside the code repository.</li>
+            <li>How might the change fail? <code>sdd-implementation</code> pairs technical risks with specific checks in an optional brief.</li>
+            <li>Why did we choose this design? <code>sdd-adr</code> records a lasting decision and when to revisit it.</li>
+          </ul>
         </div>
       </section>
 
-      <section class="section toolchainSection" id="toolchain" aria-labelledby="toolchain-title">
+      <section class="section" id="traceability" aria-labelledby="traceability-title">
         <header class="sectionHeader">
-          <p class="sectionNumber">06 / Package</p>
-          <div>
-            <h2 id="toolchain-title">Nine portable skills — zero CLI to install or maintain</h2>
-            <p>Each skill is a lean, self-contained Markdown folder installed into <code>.agents/skills/</code> via any
-              Agent Skills installer or plain file copy. Single repos need zero configuration; multi-repo workspaces can
-              drop in one optional <code>.sdd/ideas.yaml</code> file.</p>
-          </div>
+          <p class="sectionNumber">06 / Verification</p>
+          <h2 id="traceability-title">Read the assertions behind a passing test</h2>
         </header>
-
-        <section class="defaultLayout" aria-labelledby="default-layout-title">
-          <div class="defaultLayoutHeader">
-            <p class="columnLabel">Default filesystem layout</p>
-            <div>
-              <h3 id="default-layout-title">Zero config for single repos; one optional YAML map for multi-repo
-                workspaces.</h3>
-              <p>Optional discovery notes stay outside any code repository. Inside an application repository, Behavioral
-                Truth lives in <code>features/</code>, working and archived Changes live in <code>docs/changes/</code>,
-                and lasting decisions live in <code>docs/adrs/</code>. In a multi-repo workspace, an optional
-                <code>&lt;workspace&gt;/.sdd/ideas.yaml</code> maps Ideas ↔ repos in both directions and lets public
-                repos keep private Changes inside <code>&lt;idea&gt;/changes/</code>.
-              </p>
-            </div>
-          </div>
-
-          <div class="recordTypes implementationRecords">
-            <article class="recordType recordPlanning implementationRecord">
-              <p class="recordIndex">01 / Discovery &amp; Multi-Repo Map (Optional)</p>
-              <h4>Repo-external product thinking</h4>
-              <pre role="region" tabindex="0" aria-label="Default discovery document layout"><code>&lt;workspace&gt;/.sdd/
-  ideas.yaml           # optional Idea ↔ repo map
-
-&lt;idea&gt;/
-  idea-brief.md        # 1–2 min elevator pitch
-  prd.md               # planning-only User Stories
-  explorations/        # working discussions
-  research/            # bounded sourced notes</code></pre>
-              <p class="recordNote">Lives outside code repositories so one Idea can map to zero, one, or many apps.
-                Set <code>changes: idea</code> in <code>.sdd/ideas.yaml</code> to keep private Changes out of public
-                code repositories.</p>
-            </article>
-
-            <article class="recordType recordProject implementationRecord">
-              <p class="recordIndex">02 / Behavioral Truth &amp; ADRs</p>
-              <h4>Repository-owned current truth</h4>
-              <pre role="region" tabindex="0" aria-label="Default behavioral truth document layout"><code>&lt;repo&gt;/
-  features/
-    *.feature          # executable Behavioral Truth
-  docs/
-    adrs/
-      YYYY-MM-DD-*.md  # lasting technical decisions</code></pre>
-              <p class="recordNote"><code>features/*.feature</code> opens with canonical User Story framing and runs
-                against your real application boundary via your stack's Gherkin runner. ADRs capture only lasting
-                cross-change constraints.</p>
-            </article>
-
-            <article class="recordType recordChange implementationRecord">
-              <p class="recordIndex">03 / Delivery Artifacts</p>
-              <h4>Working deltas &amp; brownfield audits</h4>
-              <pre role="region" tabindex="0" aria-label="Default delivery document layout"><code>&lt;repo&gt;/docs/           # or &lt;idea&gt;/ for private changes
-  changes/
-    &lt;slug&gt;/
-      change.md                  # behavioral delta
-      implementation-brief.md    # optional risk brief
-    archive/
-      &lt;slug&gt;/                    # completed history
-  reports/reconciliations/
-    &lt;capability&gt;.md              # situational audit</code></pre>
-              <p class="recordNote">Changes record their starting Git revision for <code>base..candidate</code> closeout
-                audits, avoid pasting duplicate <code>.feature</code> prose, and archive cleanly once verified.
-                Reconciliation reports are persisted only when brownfield contradictions or deferred debt warrant them.
-              </p>
-            </article>
-          </div>
-        </section>
-
-        <div class="packageLayers">
-          <div class="packageLayersHeading">
-            <p class="columnLabel">Clean separation of concerns</p>
-            <h3>Pure portable skills. Optional plain-YAML multi-repo mapping.</h3>
-          </div>
-          <div class="toolchainGrid">
-            <section class="toolColumn" aria-labelledby="cli-title">
-              <div class="columnLabel">Multi-repo convention (optional)</div>
-              <h3 id="cli-title"><code>.sdd/ideas.yaml</code></h3>
-              <ul>
-                <li>Strictly optional — single repositories need zero SDD config files</li>
-                <li>Plain YAML read directly by agents with no CLI, schema validator, or lockfile</li>
-                <li>Maps <strong>Idea → Repo(s)</strong> with direct paths and roles</li>
-                <li>Maps <strong>Repo → Idea</strong> so delivery skills find the owning PRD and Change home</li>
-                <li><code>changes: idea | repo</code> keeps private Changes in your vault when targeting public repos
-                </li>
-                <li>Standalone Ideas without a workspace map can list repos in <code>idea-brief.md</code> frontmatter
-                </li>
-              </ul>
-            </section>
-            <section class="toolColumn" aria-labelledby="skills-title">
-              <div class="columnLabel">Workflow layer</div>
-              <h3 id="skills-title">9 Portable Agent Skills</h3>
-              <ul>
-                <li><strong>Discovery (optional):</strong> <code>sdd-idea-brief</code>, <code>sdd-explore</code>,
-                  <code>sdd-prd</code></li>
-                <li><strong>Brownfield (situational):</strong> <code>sdd-reconcile</code> — 3-way audit without
-                  canonizing legacy bugs</li>
-                <li><strong>Proposal:</strong> <code>sdd-change</code> — BDD Example Mapping, <code>old → new</code>
-                  deltas, distinguishing concrete examples</li>
-                <li><strong>Risk brief (optional):</strong> <code>sdd-implementation</code> —
-                  <code>Risk → Failure mode → Check</code> and trade-off rationale</li>
-                <li><strong>Execution:</strong> <code>sdd-behavior</code> — independently runnable
-                  <code>.feature</code> specs with required User Story framing + anti-weakening</li>
-                <li><strong>Closeout &amp; decisions:</strong> <code>sdd-close</code> (<code>base..candidate</code>
-                  audit + verification reuse + archive) and <code>sdd-adr</code></li>
-              </ul>
-            </section>
-          </div>
-        </div>
-
-        <section class="implementationWorkflow" aria-labelledby="implementation-workflow-title">
-          <div class="referenceHeading">
-            <p class="columnLabel">Method to skills</p>
-            <div>
-              <h3 id="implementation-workflow-title">Every workflow stage maps to one focused skill.</h3>
-              <p>Invoke skills directly in your coding agent, skipping optional or situational ones whenever the work
-                doesn't need them.</p>
-            </div>
-          </div>
-          <ol class="workflowMap">
-            <li class="workflowMapMulti"><span>01</span><strong>Frame an Idea &amp; planning-only PRD
-                <em>(optional)</em></strong>
-              <div><code>/sdd-idea-brief</code><code>/sdd-explore</code><code>/sdd-prd</code></div>
-            </li>
-            <li><span>02</span><strong>Reconcile un-specced legacy code <em>(situational)</em></strong><code>/sdd-reconcile</code>
-            </li>
-            <li><span>03</span><strong>Example-map the behavioral delta &amp; get approval</strong><code>/sdd-change</code>
-            </li>
-            <li><span>04</span><strong>Assess code, schema, or boundary risks <em>(optional)</em></strong><code>/sdd-implementation</code>
-            </li>
-            <li><span>05</span><strong>Implement &amp; verify executable <code>.feature</code> specs</strong><code>/sdd-behavior</code>
-            </li>
-            <li><span>06</span><strong>Audit <code>base..candidate</code> diff, verify full suite &amp;
-                archive</strong><code>/sdd-close</code></li>
-            <li><span>07</span><strong>Record lasting technical trade-offs <em>(when warranted)</em></strong><code>/sdd-adr</code>
-            </li>
-          </ol>
-          <p class="referenceNote">Every skill respects explicit human approval and Git mutation boundaries: proposals
-            pause before coding, optional briefs pause before editing application code, <code>sdd-behavior</code> stops
-            rather than weakening an unaffected failing scenario, and <code>sdd-close</code> reuses valid full-suite
-            passes on unchanged candidates while blocking archive if any unapproved test weakening appears across
-            <code>base..candidate</code>.</p>
-        </section>
-
-        <div class="commandBlock">
-          <div class="commandHeader">
-            <span>Install into any repository or workspace — no CLI required</span>
-            <button class="copyButton" id="copy-command" type="button"
-              data-copy="npx skills add TaylorHuston/sdd-skills"
-              aria-label="Copy skill installation command">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
-                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-              </svg>
-              <span aria-live="polite">Copy</span>
-            </button>
-          </div>
-          <pre><code><span class="prompt">$</span> npx skills add TaylorHuston/sdd-skills
-
-<span class="prompt">#</span> Or install only the 6 delivery skills:
-<span class="prompt">$</span> npx skills add TaylorHuston/sdd-skills --skill sdd-reconcile sdd-change sdd-implementation sdd-behavior sdd-close sdd-adr
-
-<span class="prompt">#</span> Or copy skills/sdd-* directly into .agents/skills/ (zero Node.js required)</code></pre>
-          <p class="commandNote"><strong>Stack-agnostic:</strong> works with any language and Gherkin runner. Pair
-            optionally with a standalone code-graph tool (like SourceSpec) on large codebases. <a
-              href="https://github.com/TaylorHuston/sdd-skills/blob/main/CHANGELOG.md">See what changed <span
-                aria-hidden="true">→</span></a></p>
+        <div class="guideBody">
+          <p>For the <code>base..candidate</code> review, substitute the proposal’s starting revision for <code>&lt;base&gt;</code>. Run these commands from the repository root.</p>
+          <pre><code>git diff &lt;base&gt; --
+git status --short --untracked-files=all</code></pre>
+          <p>The diff includes committed, staged and unstaged changes to tracked files. Open untracked files separately. Compare edits to scenarios, step definitions and assertions against the approved rules. A reviewer has to judge whether an assertion got weaker.</p>
+          <p>Run the full suite or use a passing result for this exact candidate. Record the outcome and archive the change under <code>docs/changes/archive/preserve-draft/</code>.</p>
         </div>
       </section>
 
-      <section class="closingBand" aria-labelledby="closing-title">
-        <p class="sectionNumber">The North Star</p>
-        <h2 id="closing-title">Keep Behavioral Truth executable and honest.</h2>
-        <p>That is the whole point. Settle tricky behavior with concrete examples before coding, run specs against the
-          real app, and never let a change quietly weaken what already works.</p>
-        <a href="https://github.com/TaylorHuston/sdd-skills">Continue to the repository documentation <span
-            aria-hidden="true">→</span></a>
+      <section class="section" id="resources" aria-labelledby="resources-title">
+        <header class="sectionHeader">
+          <p class="sectionNumber">07 / Further reading</p>
+          <h2 id="resources-title">Where SDD fits</h2>
+        </header>
+        <div class="guideBody">
+          <p>In <a href="https://github.com/TaylorHuston/four-concerns">Four Concerns</a>, SDD uses scenarios for accepted behavior and proposals for intended changes. During execution, the agent checks the implementation and tests against both. <a href="https://taylorhuston.me/sourcespec/">SourceSpec</a> can help you find the relevant code. Either project works on its own.</p>
+          <ul>
+            <li><a href="https://github.com/TaylorHuston/sdd-skills/blob/main/docs/story-driven-development.md">Full workflow and skill reference</a></li>
+            <li><a href="https://github.com/TaylorHuston/four-concerns/blob/main/benchmarks/mylibrary-spec/SUMMARY.md">MyLibrary benchmark results and limitations</a></li>
+            <li><a href="https://taylorhuston.me/2026/07/01/Story-Driven-Development.html">Original Story-Driven Development essay</a></li>
+          </ul>
+        </div>
       </section>
     </main>
   </div>
 
   <footer class="siteFooter">
     <span>Story-Driven Development</span>
-    <span>Standalone BDD-first workflow. The repository is the source of truth.</span>
+    <a href="#top">Back to top ↑</a>
     <a href="https://github.com/TaylorHuston/sdd-skills">GitHub repository</a>
   </footer>
 </body>
