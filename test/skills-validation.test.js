@@ -30,7 +30,7 @@ const ALLOWED_FRONTMATTER_KEYS = new Set([
   "compatibility",
 ]);
 
-test("packaged V3 skills match expected set, frontmatter contract, links, and SourceSpec independence", () => {
+test("packaged skills match expected set, frontmatter contract, links, and SourceSpec independence", () => {
   const skillsDir = path.join(REPO_ROOT, "skills");
   const actual = fs.readdirSync(skillsDir, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
@@ -50,7 +50,6 @@ test("packaged V3 skills match expected set, frontmatter contract, links, and So
     assert.equal(fm.name, name, `${name} frontmatter name must match directory`);
     assert.equal(typeof fm.description, "string", `${name} must have description`);
     assert.ok(fm.description.length > 10 && fm.description.length <= 500, `${name} description length`);
-    assert.equal(fm.metadata?.["managed-by"], "sdd", `${name} must declare metadata.managed-by: sdd`);
 
     for (const key of Object.keys(fm)) {
       assert.ok(ALLOWED_FRONTMATTER_KEYS.has(key), `${name} has unexpected frontmatter key: ${key}`);
@@ -72,6 +71,17 @@ test("packaged V3 skills match expected set, frontmatter contract, links, and So
         `${name} must remain strictly SourceSpec-independent`,
       );
     }
+  }
+
+  // Verify required User Story framing in sdd-behavior and .sdd/ideas.yaml wiring
+  const behaviorMd = fs.readFileSync(path.join(skillsDir, "sdd-behavior/SKILL.md"), "utf8");
+  assert.match(behaviorMd, /As a <actor\/role>/);
+  assert.match(behaviorMd, /I want <observable capability>/);
+  assert.match(behaviorMd, /So that <user outcome or value>/);
+
+  for (const mappedSkill of ["sdd-idea-brief", "sdd-explore", "sdd-prd", "sdd-change"]) {
+    const md = fs.readFileSync(path.join(skillsDir, mappedSkill, "SKILL.md"), "utf8");
+    assert.match(md, /\.sdd\/ideas\.yaml/, `${mappedSkill} must reference .sdd/ideas.yaml`);
   }
 });
 

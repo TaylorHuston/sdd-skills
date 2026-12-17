@@ -11,18 +11,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- Added the standalone, indexer-agnostic V3 BDD-first skill set (9 skills): 6 repository-local delivery skills (`sdd-reconcile`, `sdd-change`, `sdd-implementation`, `sdd-behavior`, `sdd-close`, `sdd-adr`) and 3 optional repo-external discovery skills (`sdd-idea-brief`, `sdd-explore`, `sdd-prd`).
-- Added a minimal zero-config installer CLI (`sdd init [dir] [--delivery-only] [--skills-dir <path>] [--force] [--json]` and `sdd update [dir] [--skills-dir <path>] [--force] [--json]`) with `metadata.managed-by: sdd` ownership protection and non-destructive warnings for retired `sdd-*` and legacy `sspc-*` skill directories.
-- Added executable Cucumber BDD specs (`features/init-and-update.feature`) and automated skill/frontmatter/link validation (`npm run check`).
+- Added the standalone, stack-agnostic BDD-first skill set (9 skills): 6 repository-local delivery skills (`sdd-reconcile`, `sdd-change`, `sdd-implementation`, `sdd-behavior`, `sdd-close`, `sdd-adr`) and 3 optional repo-external discovery skills (`sdd-idea-brief`, `sdd-explore`, `sdd-prd`).
+- Added the optional zero-CLI `<workspace>/.sdd/ideas.yaml` mapping convention (plus optional `repositories:` frontmatter in `idea-brief-template.md`) for bidirectional Idea ↔ repository discovery and public-repo private Change routing (`changes: repo | idea`).
+- Added automated validation for packaged skills, frontmatter, internal links, SourceSpec independence, and the static site (`npm run check`).
 
 ### Changed
 
-- **Breaking:** Replaced Epic/Story/Requirement ID schemas, workspace topology configuration (`.sdd/config.yaml`, `install-lock.json`), central Change ledgers, and `tasks.md` / `review.md` ceremony with executable Gherkin (`features/*.feature`) as Behavioral Truth, BDD Example Mapping in `sdd-change`, optional risk-led briefs in `sdd-implementation`, situational 3-way brownfield reconciliation in `sdd-reconcile`, and `base..candidate` scenario-diff audits + verification reuse in `sdd-close`.
-- Rewrote `docs/story-driven-development.md`, `README.md`, and `AGENTS.md` for V3.
+- **Breaking:** Converted `sdd-skills` into a pure, zero-CLI portable skills repository (installable via `npx skills add TaylorHuston/sdd-skills` or direct copy/symlink with no Node.js runtime requirement).
+- **Breaking:** Replaced Epic/Story/Requirement ID schemas, `.sdd/config.yaml` / `install-lock.json` CLI plumbing, central Change ledgers, and `tasks.md` / `review.md` ceremony with executable Gherkin (`features/*.feature`) as Behavioral Truth (with required `As a / I want / So that` User Story framing), BDD Example Mapping in `sdd-change`, optional risk-led briefs in `sdd-implementation`, situational 3-way brownfield reconciliation in `sdd-reconcile`, and `base..candidate` scenario-diff audits + verification reuse in `sdd-close`.
+- Rewrote `docs/story-driven-development.md`, `README.md`, `AGENTS.md`, and `site/index.html` for the pure-skills BDD-first workflow.
 
 ### Removed
 
-- Removed the 13 retired v1 workflow skills (`sdd-apply`, `sdd-changelog`, `sdd-code-audit`, `sdd-design`, `sdd-epic-update`, `sdd-epic-verify`, `sdd-gather-context`, `sdd-interactive`, `sdd-orphan-audit`, `sdd-pr`, `sdd-release`, `sdd-review`, `sdd-space-status`), v1 JSON schemas, and workspace-topology CLI subcommands (`setup`, `configure`, `doctor`, `context`, `status`, `validate`, `candidate`, `epic`, `change`).
+- Removed the `sdd` Node.js CLI (`bin/`, `src/`), JSON schemas, and all 13 retired workflow skills (`sdd-apply`, `sdd-changelog`, `sdd-code-audit`, `sdd-design`, `sdd-epic-update`, `sdd-epic-verify`, `sdd-gather-context`, `sdd-interactive`, `sdd-orphan-audit`, `sdd-pr`, `sdd-release`, `sdd-review`, `sdd-space-status`).
 
 ## [0.13.0] - 2026-08-29
 

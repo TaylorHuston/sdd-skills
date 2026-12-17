@@ -1,8 +1,6 @@
 ---
 name: sdd-close
 description: Audit base-to-candidate scenario and test diffs against an approved Change, confirm full-suite verification without redundant re-runs, record actual choices, and archive the completed or abandoned Change.
-metadata:
-  managed-by: sdd
 ---
 
 # Close Out a Behavioral Change
@@ -52,7 +50,7 @@ If closing as `abandoned`, skip implementation verification and confirm the user
      - For `completed`: updated `.feature`/test paths, `base..candidate` scenario-diff audit result (stating the exact base revision inspected), full-suite verification evidence (freshly run vs. reused candidate-matching pass), actual technical choices/revisit triggers if notable, any ADR pointer/candidate, and any explicitly accepted gaps
      - For `abandoned`: concise rationale
 2. **Archive the Change folder:**
-   - Move the active Change directory (including sibling `implementation-brief.md` if one was created) into the sibling `archive/` directory (default: `docs/changes/archive/<slug>/`).
+   - Move the active Change directory (including sibling `implementation-brief.md` if one was created) into the sibling `archive/` directory (`<repo>/docs/changes/archive/<slug>/` or `<idea>/changes/archive/<slug>/` for Idea-owned private Changes).
    - Fail closed if the archive destination already exists; ask before overwriting or renaming.
    - Never delete `change.md`.
 

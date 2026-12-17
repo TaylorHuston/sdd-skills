@@ -1,8 +1,6 @@
 ---
 name: sdd-reconcile
 description: Compare observed code behavior, existing test assertions, and product owner intent for one un-specced existing capability so you can establish a passing .feature baseline without canonizing legacy bugs. Situational; skip for brand-new capabilities.
-metadata:
-  managed-by: sdd
 ---
 
 # Reconcile Brownfield Behavior

@@ -1,8 +1,6 @@
 ---
 name: sdd-prd
 description: Create or revisit an Idea's living Product Requirements Document (prd.md) with planning-only User Stories, synthesizing the Idea Brief and supporting research without treating aspirations as Behavioral Truth or a delivery plan.
-metadata:
-  managed-by: sdd
 ---
 
 # Product Definition / PRD (Optional Discovery)
@@ -12,6 +10,7 @@ Maintain a living synthesis of product direction for an Idea: users and needs, d
 ## Planning-only authority boundary
 
 - **User Stories in a PRD are strictly for planning and brainstorming.** They are **not** Behavioral Truth and carry no contract until a selected outcome is codified into executable `.feature` specifications through [sdd-change](../sdd-change/SKILL.md) and [sdd-behavior](../sdd-behavior/SKILL.md).
+- In a multi-repo workspace, check ancestor `<workspace>/.sdd/ideas.yaml` (or an existing `.sdd/config.yaml`) to see which repositories belong to this Idea when routing a planning story to delivery.
 - "Living" means deliberately revisited when product understanding changes — never mechanically synchronized after every code change. Ordinary PRD staleness does not invalidate an approved Change or block delivery.
 - If an unresolved conflict between the PRD and a proposed Change materially affects the outcome, surface it for human resolution rather than silently overriding either record.
 

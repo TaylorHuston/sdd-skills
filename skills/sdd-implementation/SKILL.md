@@ -1,8 +1,6 @@
 ---
 name: sdd-implementation
 description: Optional, risk-led technical brief for an approved behavioral Change. Identifies likely touchpoints, code/data risks paired with failure modes and checks, and rationale for real trade-offs without prescribing a step-by-step script.
-metadata:
-  managed-by: sdd
 ---
 
 # Implementation Brief (Optional)
@@ -15,7 +13,7 @@ Turn an approved behavioral Change into a concise, non-prescriptive technical st
 
 Accept one selected Change (`change.md`) and its approval state. Work from an `approved` Change by default; if asked for an early assessment on a `draft`, label the brief **provisional** and list unsettled behavioral decisions. Never invent product intent or silently decide user-visible defaults — send behavioral ambiguities back to [sdd-change](../sdd-change/SKILL.md).
 
-Default output: `implementation-brief.md` beside the selected `change.md` (for example, `docs/changes/<slug>/implementation-brief.md`). Discussion-only requests stay in chat. Saving this brief never authorizes editing code, specs, ADRs, or Git history.
+Default output: `implementation-brief.md` beside the selected `change.md` (whether in `<repo>/docs/changes/<slug>/` or an Idea-owned `<idea>/changes/<slug>/`). Discussion-only requests stay in chat. Saving this brief never authorizes editing code, specs, ADRs, or Git history.
 
 ## Investigate just enough
 

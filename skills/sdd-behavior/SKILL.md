@@ -1,8 +1,6 @@
 ---
 name: sdd-behavior
 description: Author and verify executable Behavioral Truth in Gherkin features/*.feature, keeping scenarios independently runnable, domain-focused, and protected against silent test weakening. Completely standalone with no external indexer dependency.
-metadata:
-  managed-by: sdd
 ---
 
 # Executable Behavioral Truth
@@ -28,8 +26,15 @@ If the repository does not yet have an executable Gherkin runner when implementi
 ## Authoring and maintaining `.feature` files
 
 - **Domain language only:** Keep `Feature:`, `Rule:`, and `Scenario:` prose free of code symbols, file paths, HTTP verbs/routes, and SQL; step definitions own the executable translation.
+- **Required User Story framing:** Every `Feature:` MUST open with a canonical User Story narrative directly under the `Feature:` title so every spec anchors who it serves and why it exists:
+  ```gherkin
+  Feature: <Capability name>
+    As a <actor/role>
+    I want <observable capability>
+    So that <user outcome or value>
+  ```
 - **Readable normative contract:**
-  - Use `Feature:` descriptions for user-story framing and `Rule:` free-text descriptions for explicit normative bounds and invariants (valid increments, minimum values, role restrictions).
+  - Use `Rule:` free-text descriptions for explicit normative bounds and invariants (valid increments, minimum values, role restrictions).
   - Avoid opaque fixture steps (*"has varied statuses"*, *"invalid inputs are rejected"*); use explicit values or `Examples:` tables, and keep scenarios focused rather than chaining unrelated checks into one mega-scenario.
 - **Scenario independence:** Keep scenarios **independently runnable and order-independent**. Scenario B must never depend on state left behind by Scenario A. Expensive read-only setup may be shared safely, provided each scenario isolates or resets any mutable state it touches.
 - **Reconcile approved deltas faithfully:**

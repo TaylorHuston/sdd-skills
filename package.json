@@ -1,34 +1,17 @@
 {
-  "name": "@taylorhuston/sdd",
-  "version": "0.14.0-v3.0",
-  "description": "Standalone BDD-first Story-Driven Development (SDD V3) agent skills and minimal installer CLI.",
+  "name": "@taylorhuston/sdd-skills",
+  "version": "0.14.0",
+  "description": "Standalone, stack-agnostic Story-Driven Development (SDD) agent skills for BDD-first discovery and delivery.",
   "type": "module",
-  "bin": {
-    "sdd": "./bin/sdd.js"
-  },
-  "files": [
-    "CHANGELOG.md",
-    "README.md",
-    "bin",
-    "docs/story-driven-development.md",
-    "skills",
-    "src",
-    "!**/__pycache__/**",
-    "!**/*.pyc",
-    "!**/*.sync-conflict-*"
-  ],
+  "private": true,
   "scripts": {
-    "bdd": "cucumber-js features/*.feature --import test/bdd/*.steps.js --format progress",
-    "test": "node --test test/*.test.js && npm run bdd",
-    "check": "npm test && node ./bin/sdd.js --help && node ./bin/sdd.js --version"
+    "test": "node --test test/*.test.js",
+    "check": "npm test"
   },
   "engines": {
     "node": ">=20"
   },
-  "dependencies": {
-    "yaml": "^2.9.0"
-  },
   "devDependencies": {
-    "@cucumber/cucumber": "^12.6.0"
+    "yaml": "^2.9.0"
   }
 }

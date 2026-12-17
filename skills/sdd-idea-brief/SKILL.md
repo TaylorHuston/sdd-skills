@@ -1,8 +1,6 @@
 ---
 name: sdd-idea-brief
 description: Initialize, discuss, or refine an Idea's short living elevator pitch in idea-brief.md outside any application repository. Keeps pre-implementation product thinking distinct from PRDs, behavioral specs, and delivery plans.
-metadata:
-  managed-by: sdd
 ---
 
 # Idea Brief (Optional Discovery)
@@ -11,9 +9,10 @@ Help articulate what a product idea is, who it serves, the problem it solves, th
 
 ## Scope and ownership
 
-- Ideas live **outside** any single application repository (one Idea may map to zero, one, or multiple code repositories). No CLI setup, repository registration, or code inspection is required to discuss or save an Idea Brief.
+- Ideas live **outside** any single application repository (one Idea may map to zero, one, or multiple code repositories). No CLI setup or code inspection is required to discuss or save an Idea Brief.
+- In a multi-repo workspace, check ancestor `<workspace>/.sdd/ideas.yaml` (or an existing `.sdd/config.yaml`) to resolve the Ideas root and any mapped repositories. For standalone Ideas without a workspace map, you may list mapped repos in the Brief's optional `repositories:` frontmatter field.
 - Accept the topic, target Idea location (or workspace planning convention), existing material, and requested mode: `discuss`, `review`, or `write`.
-- Discussion and review are read-only. Writing `idea-brief.md` requires an explicit create/update request and never authorizes scaffolding unrelated documents, mapping repositories, or mutating Git history.
+- Discussion and review are read-only. Writing `idea-brief.md` requires an explicit create/update request and never authorizes scaffolding unrelated documents, modifying workspace maps, or mutating Git history.
 
 ## Craft the Brief
 

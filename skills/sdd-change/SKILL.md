@@ -1,8 +1,6 @@
 ---
 name: sdd-change
 description: Turn a proposed user outcome into a reviewed behavioral Change Proposal via BDD Example Mapping (rules, old-to-new deltas, distinguishing concrete examples, and open questions). Behavioral planning only; no code plan or .feature edits.
-metadata:
-  managed-by: sdd
 ---
 
 # Behavioral Change Proposal
@@ -13,7 +11,9 @@ Help a developer or product owner define what user-facing behavior should change
 
 Accept a proposed user outcome (from conversation, a PRD story, or an issue ticket), target repository/app scope, and any constraints. Reuse sufficient supplied context; do not force a ceremonial interview when the request is already clear.
 
-Before writing a Change file, check the owning repository's `git status`, current branch, and `HEAD` commit SHA (record that starting revision in `change.md` so closeout can audit the full `base..candidate` diff). Check active `docs/changes/` for overlap; revise an existing Change only when selected by the user.
+If working in a multi-repo workspace, check ancestor `<workspace>/.sdd/ideas.yaml` (or an existing `.sdd/config.yaml`) to resolve any owning Idea, its `prd.md`, and whether Changes belong in the repository (`changes: repo`, default) or privately inside the Idea (`changes: idea`, e.g., when targeting a public repo).
+
+Before writing a Change file, check the owning repository's `git status`, current branch, and `HEAD` commit SHA (record that starting revision in `change.md` so closeout can audit the full `base..candidate` diff). Check active Changes in the resolved Change home for overlap; revise an existing Change only when selected by the user.
 
 ## Consult current Behavioral Truth
 
@@ -38,7 +38,7 @@ Work through the change concisely across four lenses:
 
 ## Save and approval
 
-- Default path: `docs/changes/<slug>/change.md` using [assets/change-template.md](assets/change-template.md) (or the repository's declared Change home; if private planning must stay out of a public repo, ask for a private destination).
+- Default path: `docs/changes/<slug>/change.md` in the target repository (or `<idea>/changes/<slug>/change.md` when `.sdd/ideas.yaml` sets `changes: idea` or when private planning must stay out of a public repository), using [assets/change-template.md](assets/change-template.md).
 - Keep the proposal `status: draft` until the human explicitly approves it. Never infer approval from saving a draft, and never edit `features/*.feature` or implementation code from this skill.
 - Discussion-only requests stay in chat until saving is requested.
 

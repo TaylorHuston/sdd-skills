@@ -1,8 +1,6 @@
 ---
 name: sdd-adr
 description: Assess, draft, or record a consequential architectural or technical decision and its rationale as a lightweight ADR in docs/adrs/. Preserves human decision authority, privacy, and supersession history.
-metadata:
-  managed-by: sdd
 ---
 
 # Architecture Decision Records (ADRs)

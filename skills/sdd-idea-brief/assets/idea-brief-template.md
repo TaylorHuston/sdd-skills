@@ -3,6 +3,7 @@ idea: "<Idea Name>"
 document: "idea-brief"
 created: "YYYY-MM-DD"
 updated: "YYYY-MM-DD"
+repositories: [] # optional: repo paths/URLs if not using a workspace .sdd/ideas.yaml map
 ---
 
 # <Idea Name> — Idea Brief

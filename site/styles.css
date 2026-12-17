@@ -1165,6 +1165,27 @@ h1 {
   overflow-wrap: anywhere;
 }
 
+.markdownBody pre {
+  margin: var(--space-4) 0 var(--space-6);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-row);
+  background: var(--code-surface);
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+.markdownBody pre code {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+
 .markdownTable {
   max-width: 100%;
   margin: var(--space-4) 0 var(--space-6);

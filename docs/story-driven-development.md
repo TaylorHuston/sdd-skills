@@ -1,4 +1,4 @@
-# Story-Driven Development (SDD V3)
+# Story-Driven Development
 
 Story-Driven Development is a lightweight, BDD-first discovery and delivery workflow for developers and AI coding agents. It keeps product intent, executable behavioral truth, technical risk analysis, and architectural rationale cleanly separated without maintaining duplicate copies of truth or heavyweight ID schemas.
 
@@ -24,10 +24,10 @@ Product thinking lives outside application repositories so one Idea can span zer
 
 Delivery happens directly inside the target repository:
 
-- **`sdd-reconcile`** *(situational)* — 3-way audit comparing **observed code**, **existing test assertions**, and **product owner intent** on one existing capability that lacks `.feature` coverage. Sorts findings into *Implementation & Tests Agree* (still requires PO confirmation), *Implicit / Untested*, and *Suspicious / Contradictory* (blocked from canonization). Persists to `docs/reports/reconciliations/<capability>.md` when contradictions, deferred debt, or multi-question decisions warrant it; stays inline for a single quick check; skipped on brand-new capabilities.
+- **`sdd-reconcile`** _(situational)_ — 3-way audit comparing **observed code**, **existing test assertions**, and **product owner intent** on one existing capability that lacks `.feature` coverage. Sorts findings into _Implementation & Tests Agree_ (still requires PO confirmation), _Implicit / Untested_, and _Suspicious / Contradictory_ (blocked from canonization). Persists to `docs/reports/reconciliations/<capability>.md` when contradictions, deferred debt, or multi-question decisions warrant it; stays inline for a single quick check; skipped on brand-new capabilities.
 - **`sdd-change`** — BDD Example Mapping (story → `Add`/`Modify`/`Remove`/`Preserve` rules with `old rule → new rule` deltas → distinguishing concrete examples → unanswered product questions) saved to `docs/changes/<slug>/change.md`. Records the starting Git revision for closeout diff auditing. Calls `sdd-reconcile` only when touching un-specced existing behavior with non-trivial ambiguity.
-- **`sdd-implementation`** *(optional)* — Concise, risk-led technical assessment (`docs/changes/<slug>/implementation-brief.md`) pairing concrete risks with failure modes and checks (`Risk → Failure mode → Check`) and recording real trade-off rationale (`"Prefer X over Y because Z; revisit if W"`). Skipped for small, low-risk changes.
-- **`sdd-behavior`** — Authors and verifies executable Gherkin specs (`features/*.feature`), bootstrapping the stack's BDD runner if absent. Enforces domain-language prose, explicit `Rule:` bounds, independently runnable/order-independent scenarios, targeted `.feature` inner-loop runs, and the anti-test-weakening guardrail.
+- **`sdd-implementation`** _(optional)_ — Concise, risk-led technical assessment (`docs/changes/<slug>/implementation-brief.md`) pairing concrete risks with failure modes and checks (`Risk → Failure mode → Check`) and recording real trade-off rationale (`"Prefer X over Y because Z; revisit if W"`). Skipped for small, low-risk changes.
+- **`sdd-behavior`** — Authors and verifies executable Gherkin specs (`features/*.feature`), bootstrapping the stack's BDD runner if absent. Enforces required `As a / I want / So that` User Story framing under every `Feature:`, domain-language prose, explicit `Rule:` bounds, independently runnable/order-independent scenarios, targeted `.feature` inner-loop runs, and the anti-test-weakening guardrail.
 - **`sdd-close`** — Audits the full `base..candidate` diff across pre-existing `.feature` files, step definitions, and test assertions against the approved Change; confirms full-suite verification (reusing an exact candidate-matching local or CI pass without redundant re-runs); records actual choices in `## Closeout`; and archives the Change folder to `docs/changes/archive/<slug>/`.
 - **`sdd-adr`** — Captures lasting architectural or technical decisions, real alternatives, and revisit triggers in `docs/adrs/YYYY-MM-DD-short-decision-name.md`.
 
@@ -73,3 +73,24 @@ Delivery happens directly inside the target repository:
     adrs/
       YYYY-MM-DD-<decision>.md    # Lasting architectural decisions
 ```
+
+## Multi-Repo Workspaces & Private Ideas (`.sdd/ideas.yaml`)
+
+Single repositories require **no configuration file**. When a workspace keeps private Ideas outside code repositories (or maps one Idea to multiple repos), add a lightweight plain YAML map at `<workspace>/.sdd/ideas.yaml`:
+
+```yaml
+ideas_root: my-vault/sdd/ideas
+
+ideas:
+  my-product:
+    status: active
+    changes: idea # "repo" (<repo>/docs/changes/) or "idea" (<idea>/changes/)
+    repositories:
+      - path: spaces/my-web-app
+        role: web-app
+      - path: spaces/my-cli
+        role: cli
+        changes: repo # optional per-repo override
+```
+
+Skills read `<workspace>/.sdd/ideas.yaml` directly (with no CLI required) to traverse both **Idea → Repo(s)** and **Repo → Idea**, and to keep private Changes out of public repositories via `changes: idea` (archiving to `<idea>/changes/archive/<slug>/`). Standalone Ideas without a workspace map can list repositories directly in `<idea>/idea-brief.md` frontmatter.

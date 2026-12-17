@@ -1,8 +1,6 @@
 ---
 name: sdd-explore
 description: Discuss or preserve exploratory product thinking and bounded Idea-specific research in explorations/ or research/. Keeps evidence, hypotheses, and decisions distinct with no automatic promotion to PRDs, Changes, or ADRs.
-metadata:
-  managed-by: sdd
 ---
 
 # Explore & Research (Optional Discovery)
@@ -11,7 +9,7 @@ Investigate an open question or preserve a stand-alone synthesis of brainstormin
 
 ## Scope and boundaries
 
-- Works outside any code repository; no CLI setup or codebase scan is required.
+- Works outside any code repository; no CLI setup or codebase scan is required. In a multi-repo workspace, check ancestor `<workspace>/.sdd/ideas.yaml` (or an existing `.sdd/config.yaml`) if needed to resolve the Idea's directory.
 - Ordinary brainstorming stays in chat unless the user asks to save a durable note.
 - Saving a selected exploration or research note never authorizes automatically updating a PRD, creating Changes, writing code, or mutating Git history.
 - Keep private planning notes out of public application repositories.
